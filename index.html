@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
     <title>MUDAE MAG • Edición Coleccionista del Servidor</title>
     <!-- Tema: se aplica antes de pintar para evitar parpadeo -->
     <script>
@@ -300,7 +299,7 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/15">
                         <div class="flex items-center gap-3">
-                            <img id="cover-owner-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Propietario" class="w-10 h-10 rounded-full object-cover border-2 border-gold">
+                            <img referrerpolicy="no-referrer" id="cover-owner-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Propietario" class="w-10 h-10 rounded-full object-cover border-2 border-gold">
                             <div>
                                 <p id="cover-owner-label" class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Reclamado por</p>
                                 <p id="cover-owner-name" class="font-bold text-sm text-white">—</p>
@@ -321,7 +320,7 @@
 
                 <!-- Columna Fotografía Portada Derecha -->
                 <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-neutral-900 overflow-hidden">
-                    <img id="cover-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Portada" class="w-full h-full object-cover object-top">
+                    <img referrerpolicy="no-referrer" id="cover-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Portada" class="w-full h-full object-cover object-top">
                     <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent lg:bg-gradient-to-r lg:from-ink lg:via-transparent lg:to-transparent"></div>
                     <div class="absolute bottom-4 right-4 bg-ink/85 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[11px] font-mono text-goldLight">
                         TOP <span id="cover-rank">—</span> DEL SERVER
@@ -596,7 +595,7 @@
 
             <!-- Columna Imagen -->
             <div class="md:col-span-5 bg-ink relative min-h-[300px] md:min-h-[480px]">
-                <img id="modal-char-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Personaje" class="w-full h-full object-cover">
+                <img referrerpolicy="no-referrer" id="modal-char-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Personaje" class="w-full h-full object-cover">
                 <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                     <span id="modal-char-rank" class="px-3 py-1 rounded-full bg-ink/90 text-goldLight font-mono text-xs font-bold border border-gold/40">#1</span>
                     <span id="modal-char-kakera" class="px-3 py-1 rounded-full bg-gold text-ink font-mono text-xs font-bold">0 KA</span>
@@ -612,7 +611,7 @@
                     <!-- Propietario y Botón de Trade -->
                     <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-neutral-200 mb-4">
                         <div class="flex items-center gap-2.5">
-                            <img id="modal-owner-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Owner" class="w-9 h-9 rounded-full object-cover">
+                            <img referrerpolicy="no-referrer" id="modal-owner-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Owner" class="w-9 h-9 rounded-full object-cover">
                             <div>
                                 <p class="text-[10px] font-mono uppercase text-neutral-400">Coleccionista</p>
                                 <p id="modal-owner-name" class="text-xs font-bold text-ink">Usuario</p>
@@ -999,7 +998,7 @@
             <h3 class="font-serif text-3xl font-black text-ink mb-4">Editar perfil</h3>
             <form onsubmit="saveProfile(event)" class="space-y-4">
                 <div class="flex items-center gap-4">
-                    <img id="profile-avatar-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-20 h-20 rounded-full object-cover border-4 border-gold bg-neutral-200">
+                    <img referrerpolicy="no-referrer" id="profile-avatar-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-20 h-20 rounded-full object-cover border-4 border-gold bg-neutral-200">
                     <div class="flex-1 space-y-2">
                         <label class="block px-3 py-2 rounded-full bg-ink text-paper text-[11px] font-bold uppercase tracking-wider text-center cursor-pointer hover:bg-neutral-800">
                             Subir imagen
@@ -1582,7 +1581,7 @@
 
             container.innerHTML = `
                 <button onclick="inspectMyCollection()" title="Ver mis personajes en el catálogo" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-paper font-bold transition">
-                    <img src="${escapeHtml(currentUser.avatar || generateEditorialPlaceholder(currentUser.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(currentUser.username)}'" alt="" class="w-4 h-4 rounded-full object-cover" style="outline:2px solid ${escapeHtml(currentUser.color || '#C69738')}">
+                    <img referrerpolicy="no-referrer" src="${escapeHtml(currentUser.avatar || generateEditorialPlaceholder(currentUser.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(currentUser.username)}'" alt="" class="w-4 h-4 rounded-full object-cover" style="outline:2px solid ${escapeHtml(currentUser.color || '#C69738')}">
                     <span>${userLabel(currentUser, '')}</span>
                     ${isAdminUser(currentUser) ? `<span class="inline-flex items-center px-1.5 py-0.2 rounded bg-gold text-ink font-mono text-[9px] font-black uppercase">ADMIN</span>` : ''}
                 </button>
@@ -1765,7 +1764,7 @@
                 return `
                     <article onclick="openCharacterModal('${escapeHtml(char.id)}')" class="magazine-card bg-white rounded-xl border border-neutral-200 overflow-hidden cursor-pointer flex flex-col shadow-sm">
                         <div class="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
-                            <img src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="card-zoom-img w-full h-full object-cover">
+                            <img referrerpolicy="no-referrer" src="${escapeHtml(imgSrc)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="card-zoom-img w-full h-full object-cover">
                             <span title="Puesto por kakera entre los ${characters.length} personajes del servidor" class="absolute top-2 left-2 px-1.5 py-0.5 rounded ${kaRank.get(char.id) <= 3 ? 'bg-gold text-ink' : 'bg-ink/85 text-white'} font-mono text-[9px] font-bold">
                                 TOP ${kaRank.get(char.id) || '—'}
                             </span>
@@ -1846,7 +1845,7 @@
                         return `
                             <div class="group p-2 rounded-xl border-l-4 border ${isFiltered ? 'border-ink bg-amber-50' : 'border-neutral-200 hover:border-ink bg-white'} flex items-center justify-between gap-1.5 transition" style="border-left-color:${escapeHtml(u.color || '#C69738')}">
                                 <button type="button" onclick="setOwnerFilter('${escapeHtml(u.id)}')" class="flex items-center gap-2 min-w-0 flex-1 text-left">
-                                    <img src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-neutral-200">
+                                    <img referrerpolicy="no-referrer" src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="" class="w-8 h-8 rounded-full object-cover shrink-0 border border-neutral-200">
                                     <div class="min-w-0">
                                         <div class="flex items-center gap-1 flex-wrap">
                                             <p class="font-bold text-xs text-ink truncate">${userLabel(u, '')}${isMe ? ' <span class="text-gold">(Tú)</span>' : ''}</p>
@@ -1968,7 +1967,7 @@
                     <div class="p-4 rounded-2xl border border-neutral-200 bg-paper flex flex-wrap items-center justify-between gap-4">
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-full bg-ink text-goldLight font-mono font-bold text-xs flex items-center justify-center">#${idx + 1}</span>
-                            <img src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="${escapeHtml(displayName(u))}" class="w-11 h-11 rounded-full object-cover border-2" style="border-color:${escapeHtml(u.color || '#C69738')}">
+                            <img referrerpolicy="no-referrer" src="${escapeHtml(u.avatar || fallbackAvatar)}" onerror="this.onerror=null;this.src='${fallbackAvatar}'" alt="${escapeHtml(displayName(u))}" class="w-11 h-11 rounded-full object-cover border-2" style="border-color:${escapeHtml(u.color || '#C69738')}">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h4 class="font-serif text-lg font-bold text-ink">${userLabel(u, '')}</h4>
@@ -2102,7 +2101,7 @@
                         const fallback = generateEditorialPlaceholder(char.name);
                         return `
                             <div onclick="openCharacterModal('${escapeHtml(char.id)}')" class="p-3 rounded-2xl bg-paper border border-neutral-200 hover:border-ink cursor-pointer flex items-center gap-3 transition">
-                                <img src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+                                <img referrerpolicy="no-referrer" src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(char.name)}" class="w-16 h-20 rounded-xl object-cover shrink-0">
                                 <div class="min-w-0">
                                     <span class="px-2 py-0.5 rounded bg-crimson text-white font-mono text-[9px] font-bold">TRADE</span>
                                     <h5 class="font-serif font-bold text-base text-ink truncate mt-1">${escapeHtml(char.name)}</h5>
@@ -2950,7 +2949,7 @@
                         const fallback = generateEditorialPlaceholder(it.charName || 'CHAR');
                         return `
                             <button id="interest-card-${escapeHtml(it.id)}" onclick="openInterestModal('${escapeHtml(it.id)}')" class="w-full text-left p-3 rounded-2xl ${action ? 'bg-emerald-50 border-2 border-emerald-500' : 'bg-paper border border-neutral-300 hover:border-ink'} ${highlightInterestId === it.id ? 'ring-4 ring-gold' : ''} flex items-center gap-3 transition">
-                                <img src="${escapeHtml(char?.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
+                                <img referrerpolicy="no-referrer" src="${escapeHtml(char?.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0 flex-1 text-xs space-y-1">
                                     ${action ? '<p class="font-mono text-[10px] font-bold uppercase text-crimson">● Te toca responder</p>' : ''}
                                     <p class="font-bold text-ink">
@@ -2982,7 +2981,7 @@
                         const fallback = generateEditorialPlaceholder(char.name);
                         return `
                             <div onclick="openCharacterModal('${escapeHtml(char.id)}')" class="p-2.5 rounded-2xl bg-paper border border-emerald-300 hover:border-emerald-600 cursor-pointer flex items-center gap-3 transition">
-                                <img src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
+                                <img referrerpolicy="no-referrer" src="${escapeHtml(char.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-12 h-16 rounded-lg object-cover shrink-0">
                                 <div class="min-w-0">
                                     <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-mono text-[9px] font-bold">OFERTAS</span>
                                     <h5 class="font-serif font-bold text-sm text-ink truncate mt-1">${escapeHtml(char.name)}</h5>
@@ -3009,7 +3008,7 @@
             return `
                 <button type="button" ${clickable ? `onclick="toggleInterestSelection('${escapeHtml(c.id)}')"` : 'disabled'} class="relative text-left rounded-xl overflow-hidden border-2 ${selected ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-neutral-200'} ${clickable ? 'hover:border-ink cursor-pointer' : 'cursor-default'} bg-white transition">
                     <div class="relative aspect-[3/4] bg-neutral-900">
-                        <img src="${escapeHtml(c.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-full h-full object-cover">
+                        <img referrerpolicy="no-referrer" src="${escapeHtml(c.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-full h-full object-cover">
                         ${selected ? '<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shadow">✓</span>' : ''}
                         <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-gold text-ink font-mono text-[9px] font-bold">${Number(c.kakera || 0)} ka</span>
                         ${extraBadge}
@@ -3038,7 +3037,7 @@
 
             const header = `
                 <div class="p-6 pb-4 border-b border-neutral-300 flex items-center gap-4 pr-16">
-                    <img src="${escapeHtml(target?.image || tFallback)}" onerror="this.onerror=null;this.src='${tFallback}'" alt="" class="w-14 h-20 rounded-xl object-cover shrink-0 border-2 border-ink">
+                    <img referrerpolicy="no-referrer" src="${escapeHtml(target?.image || tFallback)}" onerror="this.onerror=null;this.src='${tFallback}'" alt="" class="w-14 h-20 rounded-xl object-cover shrink-0 border-2 border-ink">
                     <div class="min-w-0">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-700 font-bold">Intercambio por interés</p>
                         <h3 class="font-serif text-2xl font-black text-ink leading-tight truncate">${escapeHtml(targetName)}</h3>
@@ -3650,7 +3649,7 @@
                 const canTrade = e.owned && me && e.owned.ownerId !== me;
                 return `
                     <div class="p-3 rounded-2xl ${e.superwish ? 'bg-amber-50 border-2 border-gold' : 'bg-paper border border-neutral-200'} flex gap-3">
-                        <img src="${escapeHtml(e.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-16 h-24 rounded-xl object-cover shrink-0 bg-neutral-900">
+                        <img referrerpolicy="no-referrer" src="${escapeHtml(e.image || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="" class="w-16 h-24 rounded-xl object-cover shrink-0 bg-neutral-900">
                         <div class="min-w-0 flex-1 space-y-1.5">
                             <div>
                                 <p class="font-mono text-[9px] uppercase tracking-wider text-neutral-400 truncate">${escapeHtml(e.series || 'Serie desconocida')}</p>
