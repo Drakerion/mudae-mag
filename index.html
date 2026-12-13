@@ -1408,8 +1408,10 @@
             const duplicateIdsToDelete = [];
 
             const sortedForKeep = [...characters].sort((a, b) => {
-                const scoreA = ((a.likes?.length || 0) * 10) + ((a.comments?.length || a.commentsCount || 0) * 10) + (a.tradeable ? 5 : 0);
-                const scoreB = ((b.likes?.length || 0) * 10) + ((b.comments?.length || b.commentsCount || 0) * 10) + (b.tradeable ? 5 : 0);
+                // Se conserva la copia más completa: likes/comentarios, serie conocida e imagen real
+                const completeness = (c) => (c.series && !/colecci[oó]n mudae/i.test(c.series) ? 8 : 0) + (c.image && !isPlaceholderImage(c.image) ? 4 : 0);
+                const scoreA = ((a.likes?.length || 0) * 10) + ((a.comments?.length || a.commentsCount || 0) * 10) + (a.tradeable ? 5 : 0) + completeness(a);
+                const scoreB = ((b.likes?.length || 0) * 10) + ((b.comments?.length || b.commentsCount || 0) * 10) + (b.tradeable ? 5 : 0) + completeness(b);
                 if (scoreB !== scoreA) return scoreB - scoreA;
                 return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
             });
@@ -4449,19 +4451,22 @@
                     const item = batchToImport[i];
                     const itemKey = normalizeCharacterKey(ownerId, item.name);
                     if (skipDuplicates && existingKeys.has(itemKey)) {
-                        const existing = characters.find(c => normalizeCharacterKey(c.ownerId, c.name) === itemKey);
+                        // Se actualizan TODAS las copias (por si hay duplicados de importaciones antiguas)
+                        const copies = characters.filter(c => normalizeCharacterKey(c.ownerId, c.name) === itemKey);
                         const realImage = item.image && !isPlaceholderImage(item.image) ? item.image : '';
-                        const upd = {};
-                        if (existing && realImage && realImage !== existing.image) upd.image = realImage; // Mudae manda: su imagen actual
-                        if (existing && item.kakera && item.kakera !== Number(existing.kakera)) upd.kakera = item.kakera;
-                        if (existing && item.series && !/colecci[oó]n mudae/i.test(item.series) && item.series !== existing.series) upd.series = item.series;
-                        if (existing && Object.keys(upd).length) {
-                            Object.assign(existing, upd);
-                            await updateDoc(getCharDocRef(existing.id), { ...upd, updatedAt: Date.now() });
-                            updatedCount++;
-                        } else {
-                            skippedCount++;
+                        let changed = false;
+                        for (const existing of copies) {
+                            const upd = {};
+                            if (realImage && realImage !== existing.image) upd.image = realImage; // Mudae manda: su imagen actual
+                            if (item.kakera && item.kakera !== Number(existing.kakera)) upd.kakera = item.kakera;
+                            if (item.series && !/colecci[oó]n mudae/i.test(item.series) && item.series !== existing.series) upd.series = item.series;
+                            if (Object.keys(upd).length) {
+                                Object.assign(existing, upd);
+                                await updateDoc(getCharDocRef(existing.id), { ...upd, updatedAt: Date.now() });
+                                changed = true;
+                            }
                         }
+                        if (changed) updatedCount++; else skippedCount++;
                         continue;
                     }
                     existingKeys.add(itemKey);
