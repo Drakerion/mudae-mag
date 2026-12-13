@@ -2690,10 +2690,10 @@
             offersToggleBtn.classList.toggle('hidden', !isOwner);
             if (isOwner) updateOffersToggleButton(char);
             interestBox.classList.add('hidden');
-            // «Estoy interesado» en personajes abiertos a ofertas Y en los de la vitrina (en trade)
-            if (currentUser && !isOwner && (char.openToOffers || char.tradeable)) {
+            // «Estoy interesado» en CUALQUIER personaje de otro coleccionista (el dueño siempre puede rechazarlo)
+            if (currentUser && !isOwner) {
                 interestBox.classList.remove('hidden');
-                document.getElementById('modal-interest-label').textContent = char.openToOffers ? 'Abierto a ofertas' : 'En vitrina de cambio';
+                document.getElementById('modal-interest-label').textContent = char.openToOffers ? 'Abierto a ofertas' : char.tradeable ? 'En vitrina de cambio' : '¿Te interesa?';
                 const mine = interests.find(i => i.charId === char.id && i.interestedUserId === currentUser.id && ACTIVE_INTEREST.includes(i.status));
                 const btn = document.getElementById('modal-interest-btn');
                 const txt = document.getElementById('modal-interest-text');
@@ -2705,7 +2705,9 @@
                     btn.onclick = () => { closeModal('character-detail-modal'); openInterestModal(mine.id); };
                 } else {
                     btn.textContent = 'Estoy interesado';
-                    txt.textContent = `Muestra tu interés y ${owner?.username || 'el dueño'} te propondrá qué personajes tuyos aceptaría a cambio.`;
+                    txt.textContent = (char.openToOffers || char.tradeable)
+                        ? `Muestra tu interés y ${displayNamePlain(owner, 'el dueño')} te propondrá qué personajes tuyos aceptaría a cambio.`
+                        : `${displayNamePlain(owner, 'El dueño')} no lo tiene en trade, pero puedes mostrar tu interés: si le convence, te propondrá qué personajes tuyos aceptaría (o puede rechazarlo).`;
                     btn.onclick = () => expressInterestCurrentChar();
                 }
             }
@@ -3087,10 +3089,7 @@
             const char = characters.find(c => c.id === activeModalCharId);
             if (!currentUser || !char) return;
             if (char.ownerId === currentUser.id) return;
-            if (!char.openToOffers && !char.tradeable) {
-                showToast('Este personaje no está abierto a ofertas ni en la vitrina de cambio.', 'crimson');
-                return;
-            }
+
             if (getReservedCharIds().has(char.id)) {
                 showToast('Este personaje está reservado en un trato pendiente de Mudae.', 'crimson');
                 return;
