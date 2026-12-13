@@ -3227,6 +3227,8 @@
             if (!it) return;
             if (!requireAuthenticatedUser('gestionar solicitudes de interés')) return;
             interestModalState = { id: interestId, selected: new Set(), mode: 'single', search: '' };
+            const oldScroller = document.querySelector('#interest-modal-content [data-interest-scroll]');
+            if (oldScroller) oldScroller.scrollTop = 0;
             if (it.status === 'pending') interestModalState.selected = new Set(it.alternatives || []);
             renderInterestModal();
             openModal('interest-modal');
@@ -3296,7 +3298,7 @@
                             <span class="px-3 py-1.5 rounded-full ${st.selected.size >= MAX_ALTERNATIVES ? 'bg-crimson text-white' : 'bg-ink text-paper'} font-mono text-xs font-bold">${st.selected.size}/${MAX_ALTERNATIVES}</span>
                         </div>
                     </div>
-                    <div class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
+                    <div data-interest-scroll class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
                         ${pool.length === 0 ? '<p class="text-xs text-neutral-500 italic">No hay personajes que coincidan.</p>' : `
                         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                             ${pool.map(c => charMiniCard(c, st.selected.has(c.id), true)).join('')}
@@ -3326,7 +3328,7 @@
                                 ? 'Marca <strong>los que te parezcan bien</strong> (mínimo 2). ' + userLabel(owner, 'El dueño') + ' elegirá <strong>uno solo</strong> de ellos y ese será el que entregues.'
                                 : 'Modo alternativa: elige <strong>uno solo</strong> de la lista; es suficiente para el trato.'}</p>
                     </div>
-                    <div class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
+                    <div data-interest-scroll class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
                         ${alts.length === 0 ? '<p class="text-xs text-crimson">Ninguna de las alternativas sigue disponible. Recházalas para que el dueño lo sepa.</p>' : `
                         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                             ${alts.map(c => charMiniCard(c, st.selected.has(c.id), true)).join('')}
@@ -3362,7 +3364,7 @@
                             De tus alternativas, a <strong>${userLabel(inter, 'el interesado')}</strong> le valen estas ${opts.length}. <strong>Elige una</strong> y será la que recibas a cambio de ${escapeHtml(targetName)}.
                         </div>
                     </div>
-                    <div class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
+                    <div data-interest-scroll class="px-6 py-4 overflow-y-auto flex-1 min-h-0">
                         ${opts.length === 0 ? '<p class="text-xs text-crimson">Ninguno de los personajes propuestos sigue disponible.</p>' : `
                         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                             ${opts.map(c => charMiniCard(c, st.selected.has(c.id), true)).join('')}
@@ -3399,7 +3401,7 @@
                     failed: it.failReason || 'No se pudo completar.'
                 };
                 body = `
-                    <div class="px-6 py-4 overflow-y-auto flex-1 min-h-0 space-y-3">
+                    <div data-interest-scroll class="px-6 py-4 overflow-y-auto flex-1 min-h-0 space-y-3">
                         <p class="text-sm text-ink">${escapeHtml(msgs[it.status] || '')}</p>
                         ${altChars.length ? `
                             <p class="font-mono text-[10px] uppercase font-bold text-neutral-500">Alternativas${chosenSet.size ? ' (✓ = elegidas)' : ''}</p>
@@ -3415,7 +3417,11 @@
             }
 
             if (it.status === 'agreed') body += `<div class="px-6 pb-4">${agreedPanelHtml('interest', it)}</div>`;
+            // Mantener la posición del scroll al volver a dibujar (al marcar personajes, buscar…)
+            const prevScroll = box.querySelector('[data-interest-scroll]')?.scrollTop || 0;
             box.innerHTML = header + body + `<div class="p-4 border-t border-neutral-300 flex flex-wrap gap-2">${footer}</div>`;
+            const scroller = box.querySelector('[data-interest-scroll]');
+            if (scroller && prevScroll) scroller.scrollTop = prevScroll;
             refreshIcons();
         }
 
