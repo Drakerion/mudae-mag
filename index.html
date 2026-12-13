@@ -4358,7 +4358,7 @@
         // =====================================================================
         function openDiscordSyncModal(subTab = 'auto') {
             if (!requireAuthenticatedUser('sincronizar o importar desde Discord')) return;
-            populateImportOwnerSelect();
+            populateImportOwnerSelect(true);
             const currentUser = getCurrentUser();
             if (currentUser) {
                 document.getElementById('discord-handle-input').value = currentUser.discordHandle || currentUser.username || '';
@@ -4386,16 +4386,21 @@
             });
         }
 
-        function populateImportOwnerSelect() {
+        // Rellena los selectores de "propietario" del importador.
+        // IMPORTANTE: cada vez que llega un cambio de la base de datos se vuelve a dibujar todo;
+        // antes eso devolvía el selector a "tú mismo" a mitad de una importación de otra persona.
+        // Ahora se respeta lo que ya estaba elegido y solo se pone "tú" al abrir el importador.
+        function populateImportOwnerSelect(resetToMe = false) {
             const currentId = getCurrentUserId();
-            const opts = users.map(u => `<option value="${escapeHtml(u.id)}" ${u.id === currentId ? 'selected' : ''}>${escapeHtml(displayNamePlain(u))}</option>`).join('');
-            const ss = document.getElementById('series-owner-select');
-            if (ss) ss.innerHTML = opts;
-            const sel = document.getElementById('import-owner-select');
-            if (!sel) return;
-            sel.innerHTML = users.map(u => `
-                <option value="${escapeHtml(u.id)}" ${u.id === currentId ? 'selected' : ''}>${escapeHtml(displayNamePlain(u))}</option>
-            `).join('');
+            for (const id of ['import-owner-select', 'series-owner-select']) {
+                const sel = document.getElementById(id);
+                if (!sel) continue;
+                const prev = resetToMe ? '' : sel.value;
+                const keep = prev && users.some(u => u.id === prev) ? prev : currentId;
+                const html = users.map(u => `<option value="${escapeHtml(u.id)}" ${u.id === keep ? 'selected' : ''}>${escapeHtml(displayNamePlain(u))}</option>`).join('');
+                if (sel.innerHTML !== html) sel.innerHTML = html;
+                sel.value = keep;
+            }
         }
 
         async function saveDiscordAccountSync() {
@@ -4585,15 +4590,29 @@
         }
 
         let parsedImportMode = 'list';
-        async function executeDiscordImport(mode = 'list') {
+        async function executeDiscordImport(mode = 'list', confirmedOwnerId = null) {
             const currentUser = requireAuthenticatedUser('importar personajes');
             if (!currentUser) return;
             if (isImportingBatch || parsedDiscordCharacters.length === 0 || parsedImportMode !== mode) return;
-            const ownerId = importEl(mode, 'owner')?.value || currentUser.id;
+            const ownerId = confirmedOwnerId || importEl(mode, 'owner')?.value || currentUser.id;
             const skipDuplicates = (mode === 'series' ? true : (importEl(mode, 'skip')?.checked ?? true));
 
             if (!ownerId) {
                 showToast('Selecciona un usuario propietario.', 'crimson');
+                return;
+            }
+            // Antes de escribir nada: confirmar en qué colección va a caer (evita importar a la persona equivocada)
+            if (!confirmedOwnerId) {
+                const owner = users.find(u => u.id === ownerId);
+                const n = parsedDiscordCharacters.length;
+                openConfirm(
+                    `¿Importar a ${displayNamePlain(owner) || 'este usuario'}?`,
+                    `Se van a ${mode === 'series' ? 'actualizar las series de' : 'importar'} ${n} personaje${n === 1 ? '' : 's'} en la colección de ${displayNamePlain(owner) || '¿?'}${ownerId === currentUser.id ? ' (TÚ)' : ''}. Comprueba que es la persona correcta.`,
+                    () => executeDiscordImport(mode, ownerId),
+                    'Sí, importar'
+                );
+                const ok = document.getElementById('confirm-action-ok');
+                if (ok) ok.className = 'flex-1 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase';
                 return;
             }
 
