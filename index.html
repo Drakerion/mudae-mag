@@ -4412,11 +4412,12 @@
                 : 'px-3 py-1.5 rounded-full border-2 border-ink text-ink text-xs font-bold uppercase tracking-wider transition';
         }
 
-        // ---- Ofrecer tu personaje a alguien: 1 aviso por persona cada 24 h (anti-spam) ----
+        // ---- Ofrecer tu personaje a alguien: el MISMO personaje a la MISMA persona solo 1 vez cada 24 h.
+        //      Puedes ofrecerle otros personajes, y nada de esto afecta a trades ni intereses. ----
         const SHOWOFF_COOLDOWN_MS = 24 * 3600000;
         let showoffTargetId = null;
-        function showoffCooldownLeft(me, toUserId) {
-            const at = Number(me?.showoffLog?.[toUserId]) || 0;
+        function showoffCooldownLeft(me, toUserId, charId) {
+            const at = Number(me?.showoffLog?.[`${toUserId}|${charId}`]) || 0;
             return Math.max(0, at + SHOWOFF_COOLDOWN_MS - Date.now());
         }
         function renderShowoffBox(char) {
@@ -4426,11 +4427,11 @@
             if (!box || !me) return;
             const others = users.filter(u => u.id !== me.id).sort((a, b) => displayNamePlain(a).localeCompare(displayNamePlain(b), 'es'));
             box.innerHTML = others.length ? others.map(u => {
-                const left = showoffCooldownLeft(me, u.id);
+                const left = showoffCooldownLeft(me, u.id, char.id);
                 const on = showoffTargetId === u.id;
                 const hours = Math.ceil(left / 3600000);
                 return `<button type="button" role="radio" aria-checked="${on}" ${left ? 'disabled' : ''} onclick="pickShowoffTarget('${escapeHtml(u.id)}')"
-                        title="${left ? `Ya le avisaste: podrás volver a ofrecerle algo en ${hours} h` : `Ofrecérselo a ${escapeHtml(displayNamePlain(u))}`}"
+                        title="${left ? `Ya le ofreciste a ${escapeHtml(char.name)}: podrás volver a ofrecérselo en ${hours} h` : `Ofrecérselo a ${escapeHtml(displayNamePlain(u))}`}"
                         class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border text-[11px] font-bold transition ${on ? 'bg-ink text-paper border-ink' : 'bg-white border-neutral-300 hover:border-ink text-ink'} disabled:opacity-45 disabled:cursor-not-allowed">
                     <img src="${escapeHtml(u.avatar || generateEditorialPlaceholder(u.username))}" onerror="this.onerror=null;this.src='${generateEditorialPlaceholder(u.username)}'" alt="" class="w-5 h-5 rounded-full object-cover">
                     ${escapeHtml(displayNamePlain(u))}${left ? ` <span class="font-mono font-normal">· ${hours} h</span>` : ''}
@@ -4450,11 +4451,11 @@
             const char = characters.find(c => c.id === activeModalCharId);
             const target = users.find(u => u.id === showoffTargetId);
             if (!me || !char || !target || char.ownerId !== me.id) return;
-            if (showoffCooldownLeft(me, target.id) > 0) { showToast(`Ya avisaste a ${displayNamePlain(target)} hoy. Prueba mañana.`, 'crimson'); return; }
+            if (showoffCooldownLeft(me, target.id, char.id) > 0) { showToast(`Ya le ofreciste ${char.name} a ${displayNamePlain(target)}. Puedes ofrecerle otro personaje.`, 'crimson'); return; }
             const note = (document.getElementById('showoff-note')?.value || '').trim().slice(0, 120);
             const now = Date.now();
             const log = Object.fromEntries(Object.entries(me.showoffLog || {}).filter(([, t]) => now - Number(t) < SHOWOFF_COOLDOWN_MS));
-            log[target.id] = now;
+            log[`${target.id}|${char.id}`] = now;
             me.showoffLog = log;
             const btn = document.getElementById('showoff-send-btn');
             if (btn) btn.disabled = true;
