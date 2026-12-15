@@ -328,6 +328,210 @@
         @media (prefers-reduced-motion: reduce) {
             .pin-drop svg, .pin-drop::after, .card-press, .pin-lift svg, .pin-shake { animation: none !important; }
         }
+        /* ================= ILUSTRACIONES (fondos con imagen) =================
+           La imagen va en una capa fija detrás de todo (body::before) con un velo encima para que se lea bien.
+           El velo se puede ajustar: Suave / Normal / Vivo (--veil-k, se guarda en este navegador). */
+        [data-skin="img-p5-start"] { --sk-bg: #190b09; --sk-surface: rgba(37,19,18,0.88); --sk-surface-2: rgba(30,16,14,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #ff3e3d; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p5-start.jpg"); --sk-veil-rgb: 25,11,9; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-p5-start"] { color-scheme: dark; }
+        [data-skin="img-p5-corazones"] { --sk-bg: #190a09; --sk-surface: rgba(37,19,18,0.88); --sk-surface-2: rgba(30,15,14,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #ff483d; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p5-corazones.jpg"); --sk-veil-rgb: 25,10,9; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-p5-corazones"] { color-scheme: dark; }
+        [data-skin="img-p3-hora-oscura"] { --sk-bg: #101112; --sk-surface: rgba(26,28,29,0.88); --sk-surface-2: rgba(21,23,24,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #689fd3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p3-hora-oscura.jpg"); --sk-veil-rgb: 16,17,18; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-p3-hora-oscura"] { color-scheme: dark; }
+        [data-skin="img-p3-aigis"] { --sk-bg: #190a0a; --sk-surface: rgba(37,18,18,0.88); --sk-surface-2: rgba(30,14,14,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #ff3d3d; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p3-aigis.jpg"); --sk-veil-rgb: 25,10,10; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-p3-aigis"] { color-scheme: dark; }
+        [data-skin="img-p4-equipo"] { --sk-bg: #15100d; --sk-surface: rgba(34,26,21,0.88); --sk-surface-2: rgba(27,21,17,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #e9c652; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p4-equipo.jpg"); --sk-veil-rgb: 21,16,13; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-p4-equipo"] { color-scheme: dark; }
+        [data-skin="img-p4-golden"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #c69a05; --sk-on-accent: #111111; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/p4-golden.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 0px; }
+        [data-skin="img-bc-union-demoniaca"] { --sk-bg: #101113; --sk-surface: rgba(25,26,30,0.88); --sk-surface-2: rgba(21,21,24,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #688cd3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/bc-union-demoniaca.jpg"); --sk-veil-rgb: 16,17,19; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-bc-union-demoniaca"] { color-scheme: dark; }
+        [data-skin="img-bc-antimagia"] { --sk-bg: #121112; --sk-surface: rgba(28,27,29,0.88); --sk-surface-2: rgba(23,22,23,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d368a5; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/bc-antimagia.jpg"); --sk-veil-rgb: 18,17,18; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-bc-antimagia"] { color-scheme: dark; }
+        [data-skin="img-bc-reino-trebol"] { --sk-bg: #14110f; --sk-surface: rgba(31,28,24,0.88); --sk-surface-2: rgba(25,23,20,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #eac051; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/bc-reino-trebol.jpg"); --sk-veil-rgb: 20,17,15; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-bc-reino-trebol"] { color-scheme: dark; }
+        [data-skin="img-bc-gran-marcha"] { --sk-bg: #0f1214; --sk-surface: rgba(24,29,31,0.88); --sk-surface-2: rgba(20,23,25,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #5baae0; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/bc-gran-marcha.jpg"); --sk-veil-rgb: 15,18,20; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-bc-gran-marcha"] { color-scheme: dark; }
+        [data-skin="img-ky-atardecer"] { --sk-bg: #121011; --sk-surface: rgba(29,26,27,0.88); --sk-surface-2: rgba(24,21,22,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #6886d3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ky-atardecer.jpg"); --sk-veil-rgb: 18,16,17; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-ky-atardecer"] { color-scheme: dark; }
+        [data-skin="img-ky-batalla-llamas"] { --sk-bg: #170d0b; --sk-surface: rgba(37,20,18,0.88); --sk-surface-2: rgba(30,17,15,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d37468; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ky-batalla-llamas.jpg"); --sk-veil-rgb: 23,13,11; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-ky-batalla-llamas"] { color-scheme: dark; }
+        [data-skin="img-sl-monarca"] { --sk-bg: #101013; --sk-surface: rgba(25,25,30,0.88); --sk-surface-2: rgba(20,20,25,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #689ed3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/sl-monarca.jpg"); --sk-veil-rgb: 16,16,19; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-sl-monarca"] { color-scheme: dark; }
+        [data-skin="img-sl-despertar"] { --sk-bg: #170f0c; --sk-surface: rgba(36,24,19,0.88); --sk-surface-2: rgba(29,19,16,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #df7e5c; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/sl-despertar.jpg"); --sk-veil-rgb: 23,15,12; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-sl-despertar"] { color-scheme: dark; }
+        [data-skin="img-jjk-expansion"] { --sk-bg: #160c0d; --sk-surface: rgba(35,20,21,0.88); --sk-surface-2: rgba(29,16,17,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #fd3e3e; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/jjk-expansion.jpg"); --sk-veil-rgb: 22,12,13; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-jjk-expansion"] { color-scheme: dark; }
+        [data-skin="img-jjk-gojo"] { --sk-bg: #190909; --sk-surface: rgba(37,18,18,0.88); --sk-surface-2: rgba(30,14,14,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #fd3e40; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/jjk-gojo.jpg"); --sk-veil-rgb: 25,9,9; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-jjk-gojo"] { color-scheme: dark; }
+        [data-skin="img-csm-equipo"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #2a72a1; --sk-on-accent: #ffffff; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/csm-equipo.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 4px; }
+        [data-skin="img-varios-mar"] { --sk-bg: #0b1018; --sk-surface: rgba(18,25,37,0.88); --sk-surface-2: rgba(14,21,30,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #6890d3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/varios-mar.jpg"); --sk-veil-rgb: 11,16,24; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-varios-mar"] { color-scheme: dark; }
+        [data-skin="img-fr-bosque"] { --sk-bg: #11140f; --sk-surface: rgba(27,31,24,0.88); --sk-surface-2: rgba(22,25,20,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #68d3aa; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fr-bosque.jpg"); --sk-veil-rgb: 17,20,15; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-fr-bosque"] { color-scheme: dark; }
+        [data-skin="img-fr-camino"] { --sk-bg: #131310; --sk-surface: rgba(29,30,26,0.88); --sk-surface-2: rgba(24,24,21,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d3bd68; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fr-camino.jpg"); --sk-veil-rgb: 19,19,16; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-fr-camino"] { color-scheme: dark; }
+        [data-skin="img-fma-transmutacion"] { --sk-bg: #0f1114; --sk-surface: rgba(24,26,31,0.88); --sk-surface-2: rgba(19,21,25,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #689cd3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fma-transmutacion.jpg"); --sk-veil-rgb: 15,17,20; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-fma-transmutacion"] { color-scheme: dark; }
+        [data-skin="img-fma-vinetas"] { --sk-bg: #150e0e; --sk-surface: rgba(33,23,22,0.88); --sk-surface-2: rgba(27,19,18,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #f24949; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fma-vinetas.jpg"); --sk-veil-rgb: 21,14,14; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-fma-vinetas"] { color-scheme: dark; }
+        [data-skin="img-fate-colina"] { --sk-bg: #15110e; --sk-surface: rgba(33,26,22,0.88); --sk-surface-2: rgba(27,22,18,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #dbb660; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fate-colina.jpg"); --sk-veil-rgb: 21,17,14; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-fate-colina"] { color-scheme: dark; }
+        [data-skin="img-fate-rio"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #9e872d; --sk-on-accent: #111111; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fate-rio.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 4px; }
+        [data-skin="img-fate-rey"] { --sk-bg: #111112; --sk-surface: rgba(27,28,28,0.88); --sk-surface-2: rgba(22,23,23,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d3cb68; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/fate-rey.jpg"); --sk-veil-rgb: 17,17,18; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-fate-rey"] { color-scheme: dark; }
+        [data-skin="img-varios-caramelo"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #b59616; --sk-on-accent: #111111; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/varios-caramelo.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 0px; }
+        [data-skin="img-ve-cartas"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #2168aa; --sk-on-accent: #ffffff; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ve-cartas.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 4px; }
+        [data-skin="img-ve-prado"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #2c689f; --sk-on-accent: #ffffff; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ve-prado.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 4px; }
+        [data-skin="img-ve-atardecer"] { --sk-bg: #140c17; --sk-surface: rgba(32,19,36,0.88); --sk-surface-2: rgba(26,15,30,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d764d3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ve-atardecer.jpg"); --sk-veil-rgb: 20,12,23; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-ve-atardecer"] { color-scheme: dark; }
+        [data-skin="img-ve-petalos"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #9e2d4a; --sk-on-accent: #ffffff; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/ve-petalos.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 0px; }
+        [data-skin="img-pk-latios"] { --sk-bg: #f4f4f6; --sk-surface: rgba(255,255,255,.90); --sk-surface-2: rgba(248,248,250,.86); --sk-ink: #15161a; --sk-muted: #55596a; --sk-line: rgba(0,0,0,.10); --sk-accent: #b14b1a; --sk-on-accent: #ffffff; --sk-deep: #15161a; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/pk-latios.jpg"); --sk-veil-rgb: 250,250,252; --sk-veil: 0.64; --sk-blur: 4px; }
+        [data-skin="img-pk-greninja"] { --sk-bg: #091319; --sk-surface: rgba(18,30,37,0.88); --sk-surface-2: rgba(14,24,30,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #5aade1; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/pk-greninja.jpg"); --sk-veil-rgb: 9,19,25; --sk-veil: 0.58; --sk-blur: 2px; }
+        html body[data-skin="img-pk-greninja"] { color-scheme: dark; }
+        [data-skin="img-varios-nubes"] { --sk-bg: #0d1016; --sk-surface: rgba(20,25,35,0.88); --sk-surface-2: rgba(17,20,28,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #577fe5; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/varios-nubes.jpg"); --sk-veil-rgb: 13,16,22; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-varios-nubes"] { color-scheme: dark; }
+        [data-skin="img-zelda-majora"] { --sk-bg: #0c0c17; --sk-surface: rgba(19,19,36,0.88); --sk-surface-2: rgba(15,16,30,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #476bf5; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/zelda-majora.jpg"); --sk-veil-rgb: 12,12,23; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-zelda-majora"] { color-scheme: dark; }
+        [data-skin="img-zelda-calamidad"] { --sk-bg: #0f1013; --sk-surface: rgba(25,25,31,0.88); --sk-surface-2: rgba(20,21,25,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #68acd3; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/zelda-calamidad.jpg"); --sk-veil-rgb: 15,16,19; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-zelda-calamidad"] { color-scheme: dark; }
+        [data-skin="img-zelda-rumbo"] { --sk-bg: #121112; --sk-surface: rgba(28,27,28,0.88); --sk-surface-2: rgba(23,22,23,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #e17e5a; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/zelda-rumbo.jpg"); --sk-veil-rgb: 18,17,18; --sk-veil: 0.58; --sk-blur: 2px; }
+        html body[data-skin="img-zelda-rumbo"] { color-scheme: dark; }
+        [data-skin="img-elden-arbol"] { --sk-bg: #0f0e15; --sk-surface: rgba(25,22,33,0.88); --sk-surface-2: rgba(20,18,27,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #6868d3; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/elden-arbol.jpg"); --sk-veil-rgb: 15,14,21; --sk-veil: 0.58; --sk-blur: 4px; }
+        html body[data-skin="img-elden-arbol"] { color-scheme: dark; }
+        [data-skin="img-varios-dragon"] { --sk-bg: #0b1618; --sk-surface: rgba(18,34,37,0.88); --sk-surface-2: rgba(14,28,30,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #66c4d5; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/varios-dragon.jpg"); --sk-veil-rgb: 11,22,24; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-varios-dragon"] { color-scheme: dark; }
+        [data-skin="img-gg-duelo"] { --sk-bg: #190a09; --sk-surface: rgba(37,18,18,0.88); --sk-surface-2: rgba(30,15,14,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #e2595f; --sk-on-accent: #ffffff; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/gg-duelo.jpg"); --sk-veil-rgb: 25,10,9; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-gg-duelo"] { color-scheme: dark; }
+        [data-skin="img-gta-vice"] { --sk-bg: #150d10; --sk-surface: rgba(34,21,25,0.88); --sk-surface-2: rgba(28,17,21,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #fd913e; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/gta-vice.jpg"); --sk-veil-rgb: 21,13,16; --sk-veil: 0.58; --sk-blur: 0px; }
+        html body[data-skin="img-gta-vice"] { color-scheme: dark; }
+        [data-skin="img-gato-juzgon"] { --sk-bg: #14120f; --sk-surface: rgba(31,28,24,0.88); --sk-surface-2: rgba(25,23,19,0.84); --sk-ink: #f4f4f6; --sk-muted: #b4b7c3; --sk-line: rgba(255,255,255,.12); --sk-accent: #d3a768; --sk-on-accent: #111111; --sk-deep: #0a0a0d; --sk-pattern: none; --sk-size: auto;
+            --sk-img: url("fondos/gato-juzgon.jpg"); --sk-veil-rgb: 20,18,15; --sk-veil: 0.58; --sk-blur: 4px; --sk-img-size: 180px; --sk-img-repeat: repeat; }
+        html body[data-skin="img-gato-juzgon"] { color-scheme: dark; }
+        html body[data-skin].skin-img { background-image: none !important; }
+        html body[data-skin].skin-img::before { content: ""; position: fixed; inset: -24px; z-index: -1; pointer-events: none;
+            background-image: linear-gradient(rgba(var(--sk-veil-rgb), calc(var(--sk-veil) * var(--veil-k, 1))), rgba(var(--sk-veil-rgb), calc(var(--sk-veil) * var(--veil-k, 1)))), var(--sk-img);
+            background-size: auto, var(--sk-img-size, cover); background-repeat: no-repeat, var(--sk-img-repeat, no-repeat); background-position: center;
+            filter: blur(var(--sk-blur, 0px)); }
+        /* Las tarjetas dejan pasar un poco la ilustración */
+        html body[data-skin].skin-img .bg-white, html body[data-skin].skin-img .bg-paper { backdrop-filter: none; }
+        /* Avisos del reloj con fondo claro propio: texto oscuro en cualquier tema */
+        html body[data-skin] #rolls-box[data-state="fresh"], html body[data-skin] #rolls-box[data-state="fresh"] * { color: #064e3b !important; }
+        html body[data-skin] #rolls-box[data-state="soon"], html body[data-skin] #rolls-box[data-state="soon"] * { color: #78350f !important; }
+        html body[data-skin] #rolls-box[data-state="fresh"] { background-color: #ecfdf5 !important; }
+        html body[data-skin] #rolls-box[data-state="soon"] { background-color: #fef3c7 !important; }
+        .skin-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .skin-thumb.locked { filter: grayscale(1) blur(2px) brightness(.55); transform: scale(1.06); }
+        .veil-switch button[aria-pressed="true"] { background: #121212; color: #F7F5F0; }
+
+
+        /* ================= GACHAPÓN: MÁQUINA Y TIRADA =================
+           Un solo momento animado: manivela → la máquina tiembla → cae la cápsula del color de su rareza →
+           se agita (más veces cuanto más rara) → se abre con destello → aparece el fondo. */
+        .gm-mini { width: 92px; }
+        .gm-mini .gm-svg { width: 100%; height: auto; display: block; }
+        .gacha-stage { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden;
+            background: radial-gradient(ellipse at 50% 45%, rgba(46,36,18,.97), rgba(6,6,8,.99) 70%); backdrop-filter: blur(6px); --rc: #e8b923; --rc2: #fff1b0; }
+        .gacha-stage.hidden { display: none; }
+        .gs-machine { position: absolute; width: min(300px, 62vw); top: 50%; left: 50%; transform: translate(-50%, -52%); transition: transform .5s cubic-bezier(.5,0,.75,0), opacity .4s ease; }
+        .gs-machine .gm-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+        .gacha-stage.s-crank .gm-crank { animation: gmCrank .75s cubic-bezier(.45,.05,.3,1) both; }
+        .gacha-stage.s-crank .gm-balls { animation: gmShake .75s ease-in-out both; transform-origin: 110px 100px; }
+        @keyframes gmCrank { to { transform: rotate(360deg); } }
+        @keyframes gmShake { 10%,50%,90% { transform: translate(-3px, 2px) rotate(-2deg); } 30%,70% { transform: translate(3px, -2px) rotate(2deg); } }
+        .gacha-stage.s-out .gs-machine { transform: translate(-50%, 70vh) scale(.8); opacity: 0; }
+
+        .gs-capsule { position: absolute; width: 120px; height: 120px; left: 50%; top: 50%; margin: -60px 0 0 -60px; opacity: 0; }
+        .gs-capsule .cap-top, .gs-capsule .cap-bottom { position: absolute; left: 0; width: 120px; height: 60px; }
+        .gs-capsule .cap-top { top: 0; border-radius: 60px 60px 0 0; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.55) 45%, rgba(255,255,255,.25)); border: 3px solid rgba(255,255,255,.7); border-bottom: none; }
+        .gs-capsule .cap-bottom { bottom: 0; border-radius: 0 0 60px 60px; background: radial-gradient(circle at 40% 10%, var(--rc2), var(--rc) 60%); border: 3px solid rgba(0,0,0,.25); border-top: none; }
+        .gs-capsule .cap-band { position: absolute; left: -2px; right: -2px; top: 54px; height: 12px; border-radius: 6px; background: rgba(0,0,0,.35); }
+        .gacha-stage.s-drop .gs-capsule { animation: capDrop .75s cubic-bezier(.3,1.4,.5,1) forwards; }
+        @keyframes capDrop { 0% { opacity: 1; transform: translateY(-60vh) rotate(-200deg) scale(.6); } 70% { opacity: 1; transform: translateY(10px) rotate(10deg) scale(1.05); } 100% { opacity: 1; transform: none; } }
+        .gacha-stage.s-wobble .gs-capsule { opacity: 1; animation: capWobble .42s ease-in-out var(--wob, 2); }
+        @keyframes capWobble { 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+        .gacha-stage.s-wobble.r-mitico .gs-capsule, .gacha-stage.s-wobble.r-legendario .gs-capsule { filter: drop-shadow(0 0 22px var(--rc)); }
+        .gacha-stage.s-open .gs-capsule { opacity: 1; }
+        .gacha-stage.s-open .cap-top { animation: capTop .6s cubic-bezier(.2,.8,.3,1) forwards; }
+        .gacha-stage.s-open .cap-bottom, .gacha-stage.s-open .cap-band { animation: capBottom .6s ease-in forwards; }
+        @keyframes capTop { to { transform: translate(-40px, -46vh) rotate(-70deg); opacity: 0; } }
+        @keyframes capBottom { to { transform: translateY(40vh) rotate(25deg); opacity: 0; } }
+
+        .gs-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, var(--rc2), transparent 60%); opacity: 0; pointer-events: none; }
+        .gacha-stage.s-open .gs-flash { animation: gsFlash .7s ease-out; }
+        @keyframes gsFlash { 0% { opacity: 0; } 15% { opacity: .95; } 100% { opacity: 0; } }
+        .gs-rays { position: absolute; width: 170vmax; height: 170vmax; left: 50%; top: 50%; margin: -85vmax 0 0 -85vmax; opacity: 0; pointer-events: none;
+            background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--rc) 38%, transparent) 0 7deg, transparent 7deg 18deg);
+            -webkit-mask: radial-gradient(circle, #000 8%, transparent 55%); mask: radial-gradient(circle, #000 8%, transparent 55%); }
+        .gacha-stage.s-open .gs-rays, .gacha-stage.s-reveal .gs-rays { opacity: 1; transition: opacity .5s ease; animation: gsSpin 18s linear infinite; }
+        @keyframes gsSpin { to { transform: rotate(360deg); } }
+
+        .gs-confetti { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+        .gs-confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; background: var(--c); opacity: 0;
+            animation: gsBit 1.5s cubic-bezier(.15,.7,.3,1) var(--d) forwards; }
+        @keyframes gsBit { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+
+        .gs-reveal { position: relative; width: min(380px, 88vw); text-align: center; color: #fff; opacity: 0; transform: scale(.7) translateY(20px); pointer-events: none; }
+        .gacha-stage.s-reveal .gs-reveal { opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease, transform .55s cubic-bezier(.2,1.4,.4,1); }
+        .gs-rarity { display: inline-block; padding: 4px 14px; border-radius: 999px; font: 800 12px/1.4 "Space Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
+            background: var(--rc); color: #111; box-shadow: 0 0 24px var(--rc); }
+        .gs-preview { position: relative; margin: 14px auto 12px; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 3px solid var(--rc);
+            box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 18px 50px -10px var(--rc); background-color: var(--sk-bg); background-image: var(--sk-pattern); background-size: var(--sk-size); }
+        .gs-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gs-preview .gs-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); }
+        .gacha-stage.s-reveal .gs-preview .gs-shine { animation: gsShine 1.1s .35s ease-out forwards; }
+        @keyframes gsShine { to { transform: translateX(120%); } }
+        .gs-name { font: 900 28px/1.15 "Playfair Display", Georgia, serif; }
+        .gs-sub { margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
+        .gs-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .gs-btn { padding: 10px 18px; border-radius: 999px; font: 700 12px/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+        .gs-btn:hover { border-color: #fff; }
+        .gs-btn-primary { background: var(--rc); color: #111; border-color: transparent; }
+        .gs-btn-ghost { border-color: transparent; color: rgba(255,255,255,.7); }
+        .gs-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .gs-btn[disabled] { opacity: .4; cursor: not-allowed; }
+        .gs-skip { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 12px "Space Mono", monospace; color: rgba(255,255,255,.45); }
+        .gacha-stage.s-reveal .gs-skip { display: none; }
+        .gacha-stage.r-mitico .gs-name { background: linear-gradient(90deg, #fff1b0, #e8b923, #fff1b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        /* La tirada se anima siempre, aunque el sistema tenga las animaciones desactivadas (se puede saltar tocando) */
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -837,7 +1041,7 @@
                                         <div id="gacha-milestone-bar" class="h-full bg-gradient-to-r from-gold to-amber-500 transition-all duration-500" style="width: 0%"></div>
                                     </div>
                                     <p class="text-[11px] text-neutral-500">
-                                        Ganas <strong>1 ficha cada 50 personajes</strong> de tu colección y <strong>1 ficha cada 2.500 ka</strong> de valor total. Cada 4 repetidos (fragmentos) = 1 ficha extra.
+                                        Ganas <strong>1 ficha cada 25 personajes</strong> de tu colección y <strong>1 ficha cada 1.500 ka</strong> de valor total. Cada 4 repetidos (fragmentos) = 1 ficha extra.
                                     </p>
                                 </div>
 
@@ -870,7 +1074,36 @@
                                 </div>
 
                                 <div id="gacha-capsule-display" class="py-3 px-4 rounded-2xl bg-white/10 border border-white/15 w-full space-y-1.5">
-                                    <div class="text-3xl">🎰</div>
+                                    <div class="gm-mini mx-auto"><svg class="gm-svg" viewBox="0 0 220 300" aria-hidden="true">
+                <defs>
+                    <radialGradient id="gmmGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></radialGradient>
+                    <linearGradient id="gmmBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#121214"/></linearGradient>
+                    <linearGradient id="gmmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#e8b923"/><stop offset="1" stop-color="#a87b0a"/></linearGradient>
+                </defs>
+                <circle cx="110" cy="92" r="82" fill="rgba(255,255,255,.06)" stroke="url(#gmmGold)" stroke-width="5"/>
+                <g class="gm-balls">
+                    <g transform="translate(70 120)"><circle r="17" fill="#10b981"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(108 132)"><circle r="17" fill="#0ea5e9"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(146 118)"><circle r="17" fill="#a855f7"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(88 88)"><circle r="17" fill="#e8b923"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(128 84)"><circle r="17" fill="#10b981"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(62 82)"><circle r="15" fill="#0ea5e9"/><path d="M-15 0a15 15 0 0 1 30 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(154 80)"><circle r="15" fill="#f43f5e"/><path d="M-15 0a15 15 0 0 1 30 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(108 52)"><circle r="16" fill="#a855f7"/><path d="M-16 0a16 16 0 0 1 32 0z" fill="#fff" opacity=".85"/></g>
+                </g>
+                <circle cx="110" cy="92" r="80" fill="url(#gmmGlass)"/>
+                <path d="M62 44a62 62 0 0 1 40-22" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <rect x="34" y="168" width="152" height="118" rx="18" fill="url(#gmmBody)" stroke="url(#gmmGold)" stroke-width="4"/>
+                <rect x="34" y="166" width="152" height="16" rx="6" fill="url(#gmmGold)"/>
+                <rect x="58" y="200" width="20" height="30" rx="5" fill="#0b0b0d" stroke="#6b5a1d" stroke-width="2"/>
+                <rect x="65" y="206" width="6" height="18" rx="2" fill="#e8b923"/>
+                <g class="gm-crank" style="transform-origin:140px 215px">
+                    <circle cx="140" cy="215" r="20" fill="url(#gmmGold)" stroke="#7c5a06" stroke-width="2"/>
+                    <rect x="137" y="193" width="6" height="44" rx="3" fill="#7c5a06"/>
+                    <circle cx="140" cy="215" r="6" fill="#fff1b0"/>
+                </g>
+                <rect x="78" y="248" width="64" height="28" rx="12" fill="#0b0b0d" stroke="#6b5a1d" stroke-width="2"/>
+            </svg></div>
                                     <p id="gacha-result-title" class="font-serif text-lg font-bold text-white">Listo para tirar</p>
                                     <p id="gacha-result-desc" class="text-xs text-neutral-300">Usa 1 ficha para obtener un fondo de anime/videojuego o fragmentos (4 repetidos = 1 ficha gratis).</p>
                                 </div>
@@ -885,7 +1118,19 @@
                         <!-- VITRINA DE FONDOS Y ESTILOS DESBLOQUEABLES -->
                         <div class="space-y-3 pt-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="font-serif text-xl font-bold text-ink">Catálogo de Fondos Temáticos (Anime & Videojuegos)</h4>
+                                <h4 class="font-serif text-xl font-bold text-ink">Catálogo de fondos</h4>
+                                <div class="flex flex-wrap items-center gap-2">
+                                <div class="veil-switch inline-flex items-center gap-0.5 p-0.5 rounded-full border border-neutral-300 bg-paper text-[11px] font-bold" role="group" aria-label="Intensidad de la ilustración">
+                                    <span class="px-2 text-neutral-500 font-normal">Ilustración:</span>
+                                    <button type="button" data-level="suave" onclick="setVeilLevel('suave')" class="px-2.5 py-1 rounded-full">Suave</button>
+                                    <button type="button" data-level="normal" onclick="setVeilLevel('normal')" class="px-2.5 py-1 rounded-full">Normal</button>
+                                    <button type="button" data-level="vivo" onclick="setVeilLevel('vivo')" class="px-2.5 py-1 rounded-full">Viva</button>
+                                </div>
+                                <select id="gacha-kind-filter" onchange="renderGachaponView()" class="px-3.5 py-1.5 rounded-full bg-paper border border-neutral-300 text-xs font-mono font-bold">
+                                    <option value="ALL">Todos los tipos</option>
+                                    <option value="img">🖼 Ilustraciones</option>
+                                    <option value="pattern">Patrones</option>
+                                </select>
                                 <select id="gacha-franchise-filter" onchange="renderGachaponView()" class="px-3.5 py-1.5 rounded-full bg-paper border border-neutral-300 text-xs font-mono font-bold">
                                     <option value="ALL">Todas las franquicias (20)</option>
                                     <option value="Persona">Persona (3, 4, 5)</option>
@@ -896,6 +1141,7 @@
                                     <option value="Videojuegos">Videojuegos (Elden Ring, Zelda, NieR, HSR)</option>
                                     <option value="Otros Animes">Otros Animes (Chainsaw Man, Cyberpunk, AoT)</option>
                                 </select>
+                                </div>
                             </div>
                             <div id="gacha-skins-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                         </div>
@@ -1497,6 +1743,61 @@
                 <i data-lucide="copy" class="w-4 h-4"></i> Copiar mensaje
             </button>
         </div>
+    </div>
+
+
+    <!-- ESCENARIO DE TIRADA DEL GACHAPÓN (pantalla completa) -->
+    <div id="gacha-stage" class="gacha-stage hidden" role="dialog" aria-modal="true" aria-label="Tirada del gachapón" onclick="skipGachaAnimation()">
+        <div class="gs-flash"></div>
+        <div class="gs-rays"></div>
+        <div class="gs-machine"><svg class="gm-svg" viewBox="0 0 220 300" aria-hidden="true">
+                <defs>
+                    <radialGradient id="gmGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></radialGradient>
+                    <linearGradient id="gmBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#121214"/></linearGradient>
+                    <linearGradient id="gmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#e8b923"/><stop offset="1" stop-color="#a87b0a"/></linearGradient>
+                </defs>
+                <circle cx="110" cy="92" r="82" fill="rgba(255,255,255,.06)" stroke="url(#gmGold)" stroke-width="5"/>
+                <g class="gm-balls">
+                    <g transform="translate(70 120)"><circle r="17" fill="#10b981"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(108 132)"><circle r="17" fill="#0ea5e9"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(146 118)"><circle r="17" fill="#a855f7"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(88 88)"><circle r="17" fill="#e8b923"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(128 84)"><circle r="17" fill="#10b981"/><path d="M-17 0a17 17 0 0 1 34 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(62 82)"><circle r="15" fill="#0ea5e9"/><path d="M-15 0a15 15 0 0 1 30 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(154 80)"><circle r="15" fill="#f43f5e"/><path d="M-15 0a15 15 0 0 1 30 0z" fill="#fff" opacity=".85"/></g>
+                    <g transform="translate(108 52)"><circle r="16" fill="#a855f7"/><path d="M-16 0a16 16 0 0 1 32 0z" fill="#fff" opacity=".85"/></g>
+                </g>
+                <circle cx="110" cy="92" r="80" fill="url(#gmGlass)"/>
+                <path d="M62 44a62 62 0 0 1 40-22" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <rect x="34" y="168" width="152" height="118" rx="18" fill="url(#gmBody)" stroke="url(#gmGold)" stroke-width="4"/>
+                <rect x="34" y="166" width="152" height="16" rx="6" fill="url(#gmGold)"/>
+                <rect x="58" y="200" width="20" height="30" rx="5" fill="#0b0b0d" stroke="#6b5a1d" stroke-width="2"/>
+                <rect x="65" y="206" width="6" height="18" rx="2" fill="#e8b923"/>
+                <g class="gm-crank" style="transform-origin:140px 215px">
+                    <circle cx="140" cy="215" r="20" fill="url(#gmGold)" stroke="#7c5a06" stroke-width="2"/>
+                    <rect x="137" y="193" width="6" height="44" rx="3" fill="#7c5a06"/>
+                    <circle cx="140" cy="215" r="6" fill="#fff1b0"/>
+                </g>
+                <rect x="78" y="248" width="64" height="28" rx="12" fill="#0b0b0d" stroke="#6b5a1d" stroke-width="2"/>
+            </svg></div>
+        <div class="gs-capsule" aria-hidden="true">
+            <div class="cap-top"></div>
+            <div class="cap-bottom"></div>
+            <div class="cap-band"></div>
+        </div>
+        <div class="gs-confetti" aria-hidden="true"></div>
+        <div class="gs-reveal" onclick="event.stopPropagation()">
+            <p id="gs-rarity" class="gs-rarity">Épico</p>
+            <div id="gs-preview" class="gs-preview"></div>
+            <p id="gs-name" class="gs-name">Nombre del fondo</p>
+            <p id="gs-sub" class="gs-sub"></p>
+            <div class="gs-actions">
+                <button type="button" id="gs-equip" onclick="gachaStageEquip()" class="gs-btn gs-btn-primary">Ponérmelo</button>
+                <button type="button" id="gs-again" onclick="gachaStageAgain()" class="gs-btn">Tirar otra</button>
+                <button type="button" onclick="closeGachaStage()" class="gs-btn gs-btn-ghost">Cerrar</button>
+            </div>
+        </div>
+        <p class="gs-skip">Toca para saltar</p>
     </div>
 
     <!-- MODAL: GUÍA DE COMANDOS DE MUDAE -->
@@ -2151,7 +2452,49 @@
                 bodyClass: 'skin-aot-survey',
                 previewBg: 'linear-gradient(135deg, #F1F5F9, #1E3A8A, #15803D)',
                 desc: 'Alas de la Libertad en azul marino, blanco y verde bosque.'
-            }
+            },
+            // ---- Ilustraciones (imagen de fondo; los archivos están en la carpeta fondos/) ----
+            { id: "img-p5-start", kind: 'img', name: "Let Us Start the Game", franchise: "Persona", rarity: "Legendario", thumb: "fondos/mini/p5-start.jpg", desc: "Los Ladrones Fantasma al completo, en rojo y negro." },
+            { id: "img-p5-corazones", kind: 'img', name: "Corazones Robados", franchise: "Persona", rarity: "Raro", thumb: "fondos/mini/p5-corazones.jpg", desc: "Joker y compañía sobre el rojo de Persona 5." },
+            { id: "img-p3-hora-oscura", kind: 'img', name: "Hora Oscura", franchise: "Persona", rarity: "Épico", thumb: "fondos/mini/p3-hora-oscura.jpg", desc: "El protagonista de Persona 3 Reload en blanco, negro y azul." },
+            { id: "img-p3-aigis", kind: 'img', name: "Unidad S.E.E.S.", franchise: "Persona", rarity: "Épico", thumb: "fondos/mini/p3-aigis.jpg", desc: "Aigis en el rojo intenso de Persona 3." },
+            { id: "img-p4-equipo", kind: 'img', name: "Equipo de Investigación", franchise: "Persona", rarity: "Raro", thumb: "fondos/mini/p4-equipo.jpg", desc: "Collage del grupo de Persona 4." },
+            { id: "img-p4-golden", kind: 'img', name: "Investigación Pop", franchise: "Persona", rarity: "Raro", thumb: "fondos/mini/p4-golden.jpg", desc: "Persona 4 Golden en colores pop." },
+            { id: "img-bc-union-demoniaca", kind: 'img', name: "Unión Demoníaca", franchise: "Black Clover", rarity: "Mítico", thumb: "fondos/mini/bc-union-demoniaca.jpg", desc: "Asta y su demonio entre rayos y humo negro." },
+            { id: "img-bc-antimagia", kind: 'img', name: "Antimagia", franchise: "Black Clover", rarity: "Épico", thumb: "fondos/mini/bc-antimagia.jpg", desc: "El grimorio de cinco hojas en penumbra." },
+            { id: "img-bc-reino-trebol", kind: 'img', name: "Reino del Trébol", franchise: "Black Clover", rarity: "Épico", thumb: "fondos/mini/bc-reino-trebol.jpg", desc: "Los capitanes y sus dragones en plena batalla." },
+            { id: "img-bc-gran-marcha", kind: 'img', name: "La Gran Marcha", franchise: "Black Clover", rarity: "Raro", thumb: "fondos/mini/bc-gran-marcha.jpg", desc: "El escuadrón avanzando hacia la luz." },
+            { id: "img-ky-atardecer", kind: 'img', name: "Respiración del Atardecer", franchise: "Kimetsu no Yaiba", rarity: "Épico", thumb: "fondos/mini/ky-atardecer.jpg", desc: "Tanjiro, Zenitsu e Inosuke frente al sol poniente." },
+            { id: "img-ky-batalla-llamas", kind: 'img', name: "Batalla en Llamas", franchise: "Kimetsu no Yaiba", rarity: "Épico", thumb: "fondos/mini/ky-batalla-llamas.jpg", desc: "Un campo de batalla entre brasas." },
+            { id: "img-sl-monarca", kind: 'img', name: "Monarca de las Sombras", franchise: "Solo Leveling", rarity: "Mítico", thumb: "fondos/mini/sl-monarca.jpg", desc: "Jinwoo entre esquirlas de sombra." },
+            { id: "img-sl-despertar", kind: 'img', name: "Despertar Demoníaco", franchise: "Solo Leveling", rarity: "Legendario", thumb: "fondos/mini/sl-despertar.jpg", desc: "Un demonio de fuego con ojos azules." },
+            { id: "img-jjk-expansion", kind: 'img', name: "Expansión Carmesí", franchise: "Jujutsu Kaisen", rarity: "Épico", thumb: "fondos/mini/jjk-expansion.jpg", desc: "Los hechiceros en viñetas rojas y negras." },
+            { id: "img-jjk-gojo", kind: 'img', name: "Gafas Oscuras", franchise: "Jujutsu Kaisen", rarity: "Legendario", thumb: "fondos/mini/jjk-gojo.jpg", desc: "Gojo sobre fondo rojo." },
+            { id: "img-csm-equipo", kind: 'img', name: "Seguridad Pública", franchise: "Chainsaw Man", rarity: "Raro", thumb: "fondos/mini/csm-equipo.jpg", desc: "Denji, Aki y Power haciendo el tonto." },
+            { id: "img-varios-mar", kind: 'img', name: "Risa bajo el Mar", franchise: "Varios", rarity: "Raro", thumb: "fondos/mini/varios-mar.jpg", desc: "Un reflejo azul sobre el agua." },
+            { id: "img-fr-bosque", kind: 'img', name: "Sendero del Bosque Élfico", franchise: "Frieren", rarity: "Épico", thumb: "fondos/mini/fr-bosque.jpg", desc: "El grupo de Frieren entre árboles y luz." },
+            { id: "img-fr-camino", kind: 'img', name: "Camino de Aventuras", franchise: "Frieren", rarity: "Raro", thumb: "fondos/mini/fr-camino.jpg", desc: "Frieren, Fern y Stark tras la lluvia." },
+            { id: "img-fma-transmutacion", kind: 'img', name: "Alquimia de Acero", franchise: "Fullmetal Alchemist", rarity: "Mítico", thumb: "fondos/mini/fma-transmutacion.jpg", desc: "Ed y Al ante un círculo de transmutación." },
+            { id: "img-fma-vinetas", kind: 'img', name: "Viñetas de Amestris", franchise: "Fullmetal Alchemist", rarity: "Raro", thumb: "fondos/mini/fma-vinetas.jpg", desc: "Las viñetas del manga en rojo y azul." },
+            { id: "img-fate-colina", kind: 'img', name: "Colina de Espadas", franchise: "Fate", rarity: "Épico", thumb: "fondos/mini/fate-colina.jpg", desc: "Archer y Shirou en Unlimited Blade Works." },
+            { id: "img-fate-rio", kind: 'img', name: "Descanso junto al Río", franchise: "Fate", rarity: "Raro", thumb: "fondos/mini/fate-rio.jpg", desc: "Saber entre flores, junto al agua." },
+            { id: "img-fate-rey", kind: 'img', name: "Rey de los Caballeros", franchise: "Fate", rarity: "Legendario", thumb: "fondos/mini/fate-rey.jpg", desc: "Saber entre destellos dorados." },
+            { id: "img-varios-caramelo", kind: 'img', name: "Caramelo Mágico", franchise: "Varios", rarity: "Raro", thumb: "fondos/mini/varios-caramelo.jpg", desc: "Una chica mágica con piruleta." },
+            { id: "img-ve-cartas", kind: 'img', name: "Cartas al Cielo", franchise: "Violet Evergarden", rarity: "Épico", thumb: "fondos/mini/ve-cartas.jpg", desc: "Violet entre cartas que vuelan." },
+            { id: "img-ve-prado", kind: 'img', name: "Prado de Violet", franchise: "Violet Evergarden", rarity: "Raro", thumb: "fondos/mini/ve-prado.jpg", desc: "Violet en un prado bajo nubes de verano." },
+            { id: "img-ve-atardecer", kind: 'img', name: "Atardecer Violeta", franchise: "Violet Evergarden", rarity: "Raro", thumb: "fondos/mini/ve-atardecer.jpg", desc: "Un campo morado al caer la tarde." },
+            { id: "img-ve-petalos", kind: 'img', name: "Pétalos de Despedida", franchise: "Violet Evergarden", rarity: "Épico", thumb: "fondos/mini/ve-petalos.jpg", desc: "Violet entre pétalos rojos sobre blanco." },
+            { id: "img-pk-latios", kind: 'img', name: "Latios y Latias", franchise: "Pokémon", rarity: "Épico", thumb: "fondos/mini/pk-latios.jpg", desc: "Los dos legendarios surcando el atardecer." },
+            { id: "img-pk-greninja", kind: 'img', name: "Danza de Greninja", franchise: "Pokémon", rarity: "Épico", thumb: "fondos/mini/pk-greninja.jpg", desc: "Greninja entre estelas de agua." },
+            { id: "img-varios-nubes", kind: 'img', name: "Guardián de las Nubes", franchise: "Varios", rarity: "Épico", thumb: "fondos/mini/varios-nubes.jpg", desc: "Una serpiente celeste entre nubes y luna." },
+            { id: "img-zelda-majora", kind: 'img', name: "La Luna de Majora", franchise: "The Legend of Zelda", rarity: "Mítico", thumb: "fondos/mini/zelda-majora.jpg", desc: "La luna que cae sobre Termina." },
+            { id: "img-zelda-calamidad", kind: 'img', name: "Hyrule y la Calamidad", franchise: "The Legend of Zelda", rarity: "Épico", thumb: "fondos/mini/zelda-calamidad.jpg", desc: "El castillo envuelto en la Calamidad." },
+            { id: "img-zelda-rumbo", kind: 'img', name: "Rumbo al Castillo", franchise: "The Legend of Zelda", rarity: "Raro", thumb: "fondos/mini/zelda-rumbo.jpg", desc: "Link mirando el castillo al atardecer." },
+            { id: "img-elden-arbol", kind: 'img', name: "Árbol Áureo", franchise: "Elden Ring", rarity: "Épico", thumb: "fondos/mini/elden-arbol.jpg", desc: "El gran árbol bajo un cielo violeta." },
+            { id: "img-varios-dragon", kind: 'img', name: "Dragón del Abismo Azul", franchise: "Varios", rarity: "Legendario", thumb: "fondos/mini/varios-dragon.jpg", desc: "Dos dragones de fuego azul en la oscuridad." },
+            { id: "img-gg-duelo", kind: 'img', name: "Duelo Carmesí", franchise: "Guilty Gear", rarity: "Raro", thumb: "fondos/mini/gg-duelo.jpg", desc: "Sol y Ky en Guilty Gear Strive." },
+            { id: "img-gta-vice", kind: 'img', name: "Horizonte Vice", franchise: "Grand Theft Auto", rarity: "Raro", thumb: "fondos/mini/gta-vice.jpg", desc: "Palmeras sobre el atardecer de Vice City." },
+            { id: "img-gato-juzgon", kind: 'img', name: "El Gato Juzgón", franchise: "Secreto", rarity: "Mítico", thumb: "fondos/mini/gato-juzgon.jpg", desc: "Te está juzgando. Siempre." }
         ];
 
         const GACHA_STORAGE_PREFIX = 'mudae_mag_gacha_v2_';
@@ -2162,8 +2505,8 @@
         }
 
         const FREE_SKIN_IDS = GACHA_SKINS.filter(s => s.free).map(s => s.id);
-        const ROLLS_PER_GACHA_TICKET = 50;     // 1 ficha cada 50 personajes en tu colección
-        const KAKERA_PER_GACHA_TICKET = 2500;  // + 1 ficha cada 2.500 ka de valor de tu colección
+        const ROLLS_PER_GACHA_TICKET = 25;     // 1 ficha cada 25 personajes en tu colección
+        const KAKERA_PER_GACHA_TICKET = 1500;  // + 1 ficha cada 1.500 ka de valor de tu colección
         function withFreeSkins(st) {
             const unlocked = [...new Set([...FREE_SKIN_IDS, ...(st.unlocked || [])])].filter(id => GACHA_SKINS.some(s => s.id === id));
             return { ...st, unlocked, equipped: unlocked.includes(st.equipped) ? st.equipped : 'default' };
@@ -2234,11 +2577,26 @@
             };
         }
 
+        const VEIL_LEVELS = { suave: 1.18, normal: 1, vivo: 0.62 };
+        function getVeilLevel() { try { return localStorage.getItem('mudae_veil') || 'normal'; } catch (e) { return 'normal'; } }
+        function setVeilLevel(level) {
+            if (!VEIL_LEVELS[level]) return;
+            try { localStorage.setItem('mudae_veil', level); } catch (e) {}
+            applyVeilLevel();
+        }
+        function applyVeilLevel() {
+            const level = getVeilLevel();
+            document.documentElement.style.setProperty('--veil-k', String(VEIL_LEVELS[level] || 1));
+            document.querySelectorAll('.veil-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === level ? 'true' : 'false'));
+        }
+
         function applyEquippedPageSkin() {
+            applyVeilLevel();
             const state = loadGachaState();
             const skin = GACHA_SKINS.find(s => s.id === state.equipped) || GACHA_SKINS[0];
             if (skin.id && skin.id !== 'default') document.body.dataset.skin = skin.id;
             else delete document.body.dataset.skin;
+            document.body.classList.toggle('skin-img', skin.kind === 'img');
         }
 
         async function equipPageSkin(skinId) {
@@ -2282,6 +2640,7 @@
             }
 
             const state = prog.state;
+            const prevEquipped = state.equipped;
             state.pullsDone += 1;
 
             const wonSkin = rollWeightedGachaSkin(state);
@@ -2295,33 +2654,110 @@
                 state.equipped = wonSkin.id;
             }
 
+            // No se equipa sola: en la revelación eliges «Ponérmelo»
+            if (!isDuplicate) state.equipped = prevEquipped;
             await saveGachaState(state);
-            applyEquippedPageSkin();
             renderGachaponView();
-
-            const box = document.getElementById('gacha-capsule-display');
-            const titleEl = document.getElementById('gacha-result-title');
-            const descEl = document.getElementById('gacha-result-desc');
-            if (box && titleEl && descEl) {
-                box.classList.remove('gacha-pop');
-                void box.offsetWidth;
-                box.classList.add('gacha-pop');
-                if (isDuplicate) {
-                    titleEl.textContent = `Repetido: ${wonSkin.name}`;
-                    descEl.textContent = `Has recibido +1 Fragmento (${state.shards % 4}/4 para una ficha extra gratis).`;
-                } else {
-                    titleEl.textContent = `¡Desbloqueado: ${wonSkin.name}!`;
-                    descEl.textContent = `Rareza ${wonSkin.rarity} (${wonSkin.franchise}) • Equipado automáticamente.`;
-                }
-            }
-
-            showToast(
-                isDuplicate
-                    ? `Cápsula repetida (${wonSkin.name}): +1 fragmento (${state.shards % 4}/4).`
-                    : `🎉 ¡Nuevo fondo desbloqueado: "${wonSkin.name}" [${wonSkin.rarity}]!`,
-                'gold'
-            );
+            playGachaAnimation(wonSkin, isDuplicate, state);
         }
+
+        // ---- Escenario de la tirada ----
+        const RARITY_COLORS = { 'Raro': ['#10b981', '#a7f3d0'], 'Épico': ['#0ea5e9', '#bae6fd'], 'Legendario': ['#a855f7', '#e9d5ff'], 'Mítico': ['#e8b923', '#fff1b0'] };
+        const RARITY_WOBBLES = { 'Raro': 1, 'Épico': 2, 'Legendario': 3, 'Mítico': 4 };
+        let gachaStageSkin = null;
+        let gachaStageTimers = [];
+        const gsWait = (ms) => new Promise(r => gachaStageTimers.push(setTimeout(r, ms)));
+
+        function fillGachaReveal(skin, isDuplicate, state) {
+            const stage = document.getElementById('gacha-stage');
+            const [c1, c2] = RARITY_COLORS[skin.rarity] || RARITY_COLORS['Raro'];
+            stage.style.setProperty('--rc', c1);
+            stage.style.setProperty('--rc2', c2);
+            stage.className = 'gacha-stage r-' + String(skin.rarity).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            document.getElementById('gs-rarity').textContent = skin.rarity;
+            const prev = document.getElementById('gs-preview');
+            prev.dataset.skin = skin.id;
+            prev.className = 'gs-preview skin-swatch';
+            prev.innerHTML = (skin.kind === 'img' ? `<img src="${escapeHtml(skin.thumb.replace('/mini/', '/'))}" alt="">` : '') + '<span class="gs-shine"></span>';
+            document.getElementById('gs-name').textContent = skin.name;
+            document.getElementById('gs-sub').textContent = isDuplicate
+                ? `Repetido · +1 fragmento (${state.shards % 4}/4 para una ficha gratis)`
+                : `¡Nuevo! · ${skin.franchise}`;
+            const equipBtn = document.getElementById('gs-equip');
+            equipBtn.textContent = state.equipped === skin.id ? '✓ Ya lo llevas puesto' : 'Ponérmelo';
+            equipBtn.disabled = state.equipped === skin.id;
+            document.getElementById('gs-again').disabled = calculateIncrementalGachaProgress().availableTokens <= 0;
+        }
+
+        function burstConfetti(skin) {
+            const box = document.querySelector('#gacha-stage .gs-confetti');
+            const [c1, c2] = RARITY_COLORS[skin.rarity] || RARITY_COLORS['Raro'];
+            const n = { 'Raro': 14, 'Épico': 24, 'Legendario': 40, 'Mítico': 64 }[skin.rarity] || 16;
+            const colors = [c1, c2, '#ffffff', skin.rarity === 'Mítico' ? '#fff1b0' : c1];
+            box.innerHTML = Array.from({ length: n }, (_, i) => {
+                const ang = Math.random() * Math.PI * 2, dist = 140 + Math.random() * 260;
+                return `<i style="--c:${colors[i % colors.length]};--x:${Math.cos(ang) * dist}px;--y:${Math.sin(ang) * dist + 120}px;--r:${Math.round(Math.random() * 720 - 360)}deg;--d:${Math.round(Math.random() * 120)}ms"></i>`;
+            }).join('');
+        }
+
+        async function playGachaAnimation(skin, isDuplicate, state) {
+            const stage = document.getElementById('gacha-stage');
+            if (!stage) return;
+            gachaStageTimers.forEach(clearTimeout); gachaStageTimers = [];
+            gachaStageSkin = skin;
+            fillGachaReveal(skin, isDuplicate, state);
+            document.querySelector('#gacha-stage .gs-confetti').innerHTML = '';
+            stage.style.setProperty('--wob', RARITY_WOBBLES[skin.rarity] || 2);
+            document.body.style.overflow = 'hidden';
+            const run = stage.dataset.run = String(Date.now());
+            const alive = () => stage.dataset.run === run && !stage.classList.contains('s-reveal');
+            stage.classList.add('s-crank');
+            await gsWait(800); if (!alive()) return;
+            stage.classList.add('s-out');
+            await gsWait(250); if (!alive()) return;
+            stage.classList.add('s-drop');
+            await gsWait(780); if (!alive()) return;
+            stage.classList.remove('s-drop'); stage.classList.add('s-wobble');
+            await gsWait(420 * (RARITY_WOBBLES[skin.rarity] || 2) + 120); if (!alive()) return;
+            stage.classList.remove('s-wobble'); stage.classList.add('s-open');
+            burstConfetti(skin);
+            await gsWait(380); if (!alive()) return;
+            stage.classList.add('s-reveal');
+            document.getElementById('gs-equip').focus({ preventScroll: true });
+        }
+
+        function skipGachaAnimation() {
+            const stage = document.getElementById('gacha-stage');
+            if (!stage || stage.classList.contains('s-reveal')) return;
+            gachaStageTimers.forEach(clearTimeout); gachaStageTimers = [];
+            stage.className = stage.className.replace(/\bs-\w+/g, '').trim() + ' s-open s-reveal';
+            if (gachaStageSkin) burstConfetti(gachaStageSkin);
+            document.getElementById('gs-equip').focus({ preventScroll: true });
+        }
+        function closeGachaStage() {
+            const stage = document.getElementById('gacha-stage');
+            gachaStageTimers.forEach(clearTimeout); gachaStageTimers = [];
+            if (stage) { stage.className = 'gacha-stage hidden'; stage.dataset.run = ''; }
+            document.body.style.overflow = '';
+            renderGachaponView();
+        }
+        async function gachaStageEquip() {
+            if (!gachaStageSkin) return;
+            await equipPageSkin(gachaStageSkin.id);
+            const b = document.getElementById('gs-equip');
+            b.textContent = '✓ Puesto'; b.disabled = true;
+        }
+        async function gachaStageAgain() {
+            const stage = document.getElementById('gacha-stage');
+            stage.className = 'gacha-stage';
+            await pullStyleGachapon();
+        }
+        document.addEventListener('keydown', (e) => {
+            const stage = document.getElementById('gacha-stage');
+            if (!stage || stage.classList.contains('hidden')) return;
+            if (e.key === 'Escape') { if (stage.classList.contains('s-reveal')) closeGachaStage(); else skipGachaAnimation(); }
+            else if ((e.key === 'Enter' || e.key === ' ') && !stage.classList.contains('s-reveal')) { e.preventDefault(); skipGachaAnimation(); }
+        });
 
         function renderGachaponView() {
             const prog = calculateIncrementalGachaProgress();
@@ -2369,7 +2805,9 @@
                     'Legendario': 'bg-purple-600 text-white',
                     'Mítico': 'bg-gold text-ink font-black'
                 };
-                const filteredSkins = GACHA_SKINS.filter(s => franchiseFilter === 'ALL' || s.franchise === franchiseFilter);
+                const kindFilter = document.getElementById('gacha-kind-filter')?.value || 'ALL';
+                const filteredSkins = GACHA_SKINS.filter(s => (franchiseFilter === 'ALL' || s.franchise === franchiseFilter)
+                    && (kindFilter === 'ALL' || (kindFilter === 'img' ? s.kind === 'img' : s.kind !== 'img')));
                 skinsGrid.innerHTML = filteredSkins.map(skin => {
                     const isUnlocked = prog.state.unlocked.includes(skin.id);
                     const isEquipped = prog.state.equipped === skin.id;
@@ -2377,8 +2815,9 @@
                     return `
                         <div class="rounded-2xl border-2 ${isEquipped ? 'border-gold shadow-md' : 'border-neutral-200'} bg-paper overflow-hidden flex flex-col justify-between">
                             <div>
-                                <div class="skin-swatch h-28 w-full relative border-b border-neutral-200" data-skin="${escapeHtml(skin.id)}">
-                                    <div class="sw-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 rounded-lg p-2 shadow-md" aria-hidden="true">
+                                <div class="skin-swatch ${skin.kind === 'img' ? 'h-36' : 'h-28'} w-full relative border-b border-neutral-200 overflow-hidden" data-skin="${escapeHtml(skin.id)}">
+                                    ${skin.kind === 'img' ? `<img src="${escapeHtml(skin.thumb)}" alt="" loading="lazy" class="skin-thumb ${isUnlocked ? '' : 'locked'}">` : ''}
+                                    <div class="sw-card ${skin.kind === 'img' ? 'hidden' : ''} absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 rounded-lg p-2 shadow-md" aria-hidden="true">
                                         <div class="sw-line h-1.5 w-16 rounded-full mb-1.5"></div>
                                         <div class="sw-line h-1.5 w-10 rounded-full mb-2"></div>
                                         <div class="sw-accent h-3 w-12 rounded-full"></div>
@@ -2387,10 +2826,10 @@
                                         ${escapeHtml(skin.rarity)}
                                     </span>
                                     <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-black/75 text-white font-mono text-[9px] uppercase">
-                                        ${escapeHtml(skin.franchise)}
+                                        ${skin.kind === 'img' ? '🖼 ' : ''}${escapeHtml(skin.franchise)}
                                     </span>
                                     ${isEquipped ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-gold text-ink border border-ink font-mono text-[10px] font-black uppercase">ACTIVO</span>' : ''}
-                                    ${!isUnlocked ? '<span class="absolute inset-0 bg-black/60 backdrop-blur-[1px] flex items-center justify-center text-white font-mono text-xs font-bold uppercase tracking-wider">🔒 Bloqueado</span>' : ''}
+                                    ${!isUnlocked ? `<span class="absolute inset-0 ${skin.kind === 'img' ? '' : 'bg-black/60 backdrop-blur-[1px]'} flex items-center justify-center text-white font-mono text-xs font-bold uppercase tracking-wider">🔒 Bloqueado</span>` : ''}
                                 </div>
                                 <div class="p-4">
                                     <h5 class="font-serif text-base font-bold text-ink">${escapeHtml(skin.name)}</h5>
@@ -6510,6 +6949,11 @@
         window.toggleOwnedTowerFloor = toggleOwnedTowerFloor;
         window.pullStyleGachapon = pullStyleGachapon;
         window.equipPageSkin = equipPageSkin;
+        window.setVeilLevel = setVeilLevel;
+        window.skipGachaAnimation = skipGachaAnimation;
+        window.closeGachaStage = closeGachaStage;
+        window.gachaStageEquip = gachaStageEquip;
+        window.gachaStageAgain = gachaStageAgain;
         window.renderGachaponView = renderGachaponView;
 
         // Arrancar aplicación
