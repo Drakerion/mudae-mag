@@ -9,10 +9,11 @@
     <!-- Tema: se aplica antes de pintar para evitar parpadeo -->
     <script>
         (function () {
-            let theme = null;
-            try { theme = localStorage.getItem('mudae_theme'); } catch (e) {}
-            if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            if (theme === 'dark') document.documentElement.classList.add('dark');
+            // 'original' | 'dark' | 'light' · copia local de la preferencia del perfil (para no parpadear al cargar)
+            let pref = null;
+            try { pref = localStorage.getItem('mudae_theme_pref'); if (!pref && localStorage.getItem('mudae_theme') === 'dark') pref = 'dark'; } catch (e) {}
+            if (pref === 'dark') document.documentElement.classList.add('theme-dark', 'dark');
+            if (pref === 'light') document.documentElement.classList.add('theme-light');
         })();
     </script>
     <!-- Tailwind CSS -->
@@ -532,6 +533,108 @@
         .gacha-stage.s-reveal .gs-skip { display: none; }
         .gacha-stage.r-mitico .gs-name { background: linear-gradient(90deg, #fff1b0, #e8b923, #fff1b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
         /* La tirada se anima siempre, aunque el sistema tenga las animaciones desactivadas (se puede saltar tocando) */
+        /* ================= MODO OSCURO / CLARO DE CADA FONDO =================
+           html.theme-dark  → los fondos claros pasan a su versión oscura.
+           html.theme-light → los fondos oscuros pasan a su versión clara (más luminosa).
+           Los fondos oscuros de rojo/amarillo se quedan siempre como están (son su identidad). */
+        html.theme-light [data-skin="persona-3"] { --sk-bg: #e8eff3; --sk-surface: #ffffff; --sk-surface-2: #f5f8fa; --sk-ink: #131c20; --sk-muted: #516067; --sk-line: #d0dce1; --sk-accent: #0097db; --sk-on-accent: #ffffff; --sk-deep: #141f24; }
+        html.theme-light body[data-skin="persona-3"] { color-scheme: light; }
+        html.theme-dark [data-skin="persona-4"] { --sk-bg: #19170d; --sk-surface: #262317; --sk-surface-2: #201d13; --sk-ink: #f2f2f5; --sk-muted: #c0bdaf; --sk-line: #3d3929; --sk-accent: #ffd11a; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="persona-4"] { color-scheme: dark; }
+        html.theme-dark [data-skin="black-clover-knights"] { --sk-bg: #0d1119; --sk-surface: #171c26; --sk-surface-2: #131720; --sk-ink: #f2f2f5; --sk-muted: #afb4c0; --sk-line: #292f3d; --sk-accent: #3a6bdf; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="black-clover-knights"] { color-scheme: dark; }
+        html.theme-dark [data-skin="kimetsu-water"] { --sk-bg: #0d1619; --sk-surface: #172226; --sk-surface-2: #131c20; --sk-ink: #f2f2f5; --sk-muted: #afbbc0; --sk-line: #29373d; --sk-accent: #3cafdd; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="kimetsu-water"] { color-scheme: dark; }
+        html.theme-light [data-skin="kimetsu-infinity"] { --sk-bg: #f3efe8; --sk-surface: #ffffff; --sk-surface-2: #faf8f5; --sk-ink: #201b13; --sk-muted: #675f51; --sk-line: #e1dbd0; --sk-accent: #bb841d; --sk-on-accent: #ffffff; --sk-deep: #241f14; }
+        html.theme-light body[data-skin="kimetsu-infinity"] { color-scheme: light; }
+        html.theme-light [data-skin="solo-shadow"] { --sk-bg: #ebe8f3; --sk-surface: #ffffff; --sk-surface-2: #f6f5fa; --sk-ink: #171320; --sk-muted: #585167; --sk-line: #d5d0e1; --sk-accent: #7c47f5; --sk-on-accent: #ffffff; --sk-deep: #191424; }
+        html.theme-light body[data-skin="solo-shadow"] { color-scheme: light; }
+        html.theme-light [data-skin="solo-system"] { --sk-bg: #e8eff3; --sk-surface: #ffffff; --sk-surface-2: #f5f8fa; --sk-ink: #131c20; --sk-muted: #516067; --sk-line: #d0dce1; --sk-accent: #0899d9; --sk-on-accent: #ffffff; --sk-deep: #141f24; }
+        html.theme-light body[data-skin="solo-system"] { color-scheme: light; }
+        html.theme-light [data-skin="jjk-void"] { --sk-bg: #e8e9f3; --sk-surface: #ffffff; --sk-surface-2: #f5f6fa; --sk-ink: #131420; --sk-muted: #515367; --sk-line: #d0d2e1; --sk-accent: #3d50ff; --sk-on-accent: #ffffff; --sk-deep: #141524; }
+        html.theme-light body[data-skin="jjk-void"] { color-scheme: light; }
+        html.theme-dark [data-skin="chainsaw-blood"] { --sk-bg: #19100d; --sk-surface: #261b17; --sk-surface-2: #201713; --sk-ink: #f2f2f5; --sk-muted: #c0b4af; --sk-line: #3d2e29; --sk-accent: #ea612f; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="chainsaw-blood"] { color-scheme: dark; }
+        html.theme-dark [data-skin="zelda-zonai"] { --sk-bg: #0d1915; --sk-surface: #172622; --sk-surface-2: #13201c; --sk-ink: #f2f2f5; --sk-muted: #afc0bb; --sk-line: #293d37; --sk-accent: #34e4af; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="zelda-zonai"] { color-scheme: dark; }
+        html.theme-light [data-skin="star-rail"] { --sk-bg: #f3efe8; --sk-surface: #ffffff; --sk-surface-2: #faf8f5; --sk-ink: #201c13; --sk-muted: #676151; --sk-line: #e1dcd0; --sk-accent: #b8870c; --sk-on-accent: #ffffff; --sk-deep: #242014; }
+        html.theme-light body[data-skin="star-rail"] { color-scheme: light; }
+        html.theme-dark [data-skin="nier-yorha"] { --sk-bg: #19160d; --sk-surface: #262317; --sk-surface-2: #201d13; --sk-ink: #f2f2f5; --sk-muted: #c0bcaf; --sk-line: #3d3829; --sk-accent: #c0a859; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="nier-yorha"] { color-scheme: dark; }
+        html.theme-dark [data-skin="aot-survey"] { --sk-bg: #0d1910; --sk-surface: #17261b; --sk-surface-2: #132016; --sk-ink: #f2f2f5; --sk-muted: #afc0b3; --sk-line: #293d2e; --sk-accent: #59c071; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="aot-survey"] { color-scheme: dark; }
+        html.theme-light [data-skin="fate-chaldea"] { --sk-bg: #e8eef3; --sk-surface: #ffffff; --sk-surface-2: #f5f8fa; --sk-ink: #131a20; --sk-muted: #515d67; --sk-line: #d0dae1; --sk-accent: #0a91ff; --sk-on-accent: #ffffff; --sk-deep: #141d24; }
+        html.theme-light body[data-skin="fate-chaldea"] { color-scheme: light; }
+        html.theme-dark [data-skin="fate-avalon"] { --sk-bg: #0d1319; --sk-surface: #171e26; --sk-surface-2: #131920; --sk-ink: #f2f2f5; --sk-muted: #afb7c0; --sk-line: #29333d; --sk-accent: #4a8bcf; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="fate-avalon"] { color-scheme: dark; }
+        html.theme-dark [data-skin="frieren-flowers"] { --sk-bg: #0d0f19; --sk-surface: #171a26; --sk-surface-2: #131520; --sk-ink: #f2f2f5; --sk-muted: #afb2c0; --sk-line: #292c3d; --sk-accent: #4d63cb; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="frieren-flowers"] { color-scheme: dark; }
+        html.theme-light [data-skin="frieren-mana"] { --sk-bg: #e8f3f1; --sk-surface: #ffffff; --sk-surface-2: #f5faf9; --sk-ink: #13201e; --sk-muted: #516763; --sk-line: #d0e1df; --sk-accent: #15a08a; --sk-on-accent: #ffffff; --sk-deep: #142422; }
+        html.theme-light body[data-skin="frieren-mana"] { color-scheme: light; }
+        html.theme-dark [data-skin="violet-emerald"] { --sk-bg: #0d1915; --sk-surface: #172621; --sk-surface-2: #13201c; --sk-ink: #f2f2f5; --sk-muted: #afc0bb; --sk-line: #293d37; --sk-accent: #33e6ab; --sk-on-accent: #111111; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="violet-emerald"] { color-scheme: dark; }
+        html.theme-dark [data-skin="pokemon-pokeball"] { --sk-bg: #19100d; --sk-surface: #261a17; --sk-surface-2: #201613; --sk-ink: #f2f2f5; --sk-muted: #c0b2af; --sk-line: #3d2d29; --sk-accent: #f34c26; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="pokemon-pokeball"] { color-scheme: dark; }
+        html.theme-dark [data-skin="mario-kingdom"] { --sk-bg: #190e0d; --sk-surface: #261717; --sk-surface-2: #201313; --sk-ink: #f2f2f5; --sk-muted: #c0afaf; --sk-line: #3d2929; --sk-accent: #e73532; --sk-on-accent: #ffffff; --sk-deep: #060608; }
+        html.theme-dark body[data-skin="mario-kingdom"] { color-scheme: dark; }
+        html.theme-light [data-skin="gta-vice"] { --sk-bg: #f3e8ee; --sk-surface: #ffffff; --sk-surface-2: #faf5f8; --sk-ink: #20131b; --sk-muted: #67515e; --sk-line: #e1d0da; --sk-accent: #ff3db1; --sk-on-accent: #ffffff; --sk-deep: #24141e; }
+        html.theme-light body[data-skin="gta-vice"] { color-scheme: light; }
+        html.theme-light [data-skin="img-p3-hora-oscura"] { --sk-bg: #e8edf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131a20; --sk-muted: #515c67; --sk-line: #d0d9e1; --sk-accent: #5794ce; --sk-on-accent: #ffffff; --sk-deep: #141c24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-p3-hora-oscura"] { color-scheme: light; }
+        html.theme-dark [data-skin="img-p4-golden"] { --sk-bg: #19160d; --sk-surface: rgba(38,35,23,.88); --sk-surface-2: rgba(32,29,19,.84); --sk-ink: #f2f2f5; --sk-muted: #c0bcaf; --sk-line: #3d3929; --sk-accent: #f9c81f; --sk-on-accent: #111111; --sk-deep: #060608; --sk-veil-rgb: 20,18,11; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-p4-golden"] { color-scheme: dark; }
+        html.theme-light [data-skin="img-bc-union-demoniaca"] { --sk-bg: #e8ebf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131720; --sk-muted: #515867; --sk-line: #d0d6e1; --sk-accent: #698dd3; --sk-on-accent: #ffffff; --sk-deep: #141924; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-bc-union-demoniaca"] { color-scheme: light; }
+        html.theme-light [data-skin="img-bc-antimagia"] { --sk-bg: #f3e8ee; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #20131a; --sk-muted: #67515d; --sk-line: #e1d0da; --sk-accent: #d369a6; --sk-on-accent: #ffffff; --sk-deep: #24141d; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-bc-antimagia"] { color-scheme: light; }
+        html.theme-light [data-skin="img-bc-gran-marcha"] { --sk-bg: #e8eef3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131b20; --sk-muted: #515e67; --sk-line: #d0dae1; --sk-accent: #3597d9; --sk-on-accent: #ffffff; --sk-deep: #141e24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-bc-gran-marcha"] { color-scheme: light; }
+        html.theme-light [data-skin="img-ky-atardecer"] { --sk-bg: #e8ebf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131720; --sk-muted: #515767; --sk-line: #d0d5e1; --sk-accent: #6987d3; --sk-on-accent: #ffffff; --sk-deep: #141824; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-ky-atardecer"] { color-scheme: light; }
+        html.theme-light [data-skin="img-sl-monarca"] { --sk-bg: #e8edf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131a20; --sk-muted: #515c67; --sk-line: #d0d9e1; --sk-accent: #5793ce; --sk-on-accent: #ffffff; --sk-deep: #141c24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-sl-monarca"] { color-scheme: light; }
+        html.theme-dark [data-skin="img-csm-equipo"] { --sk-bg: #0d1419; --sk-surface: rgba(23,32,38,.88); --sk-surface-2: rgba(19,27,32,.84); --sk-ink: #f2f2f5; --sk-muted: #afb9c0; --sk-line: #29353d; --sk-accent: #499ad0; --sk-on-accent: #ffffff; --sk-deep: #060608; --sk-veil-rgb: 11,16,20; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-csm-equipo"] { color-scheme: dark; }
+        html.theme-light [data-skin="img-varios-mar"] { --sk-bg: #e8ecf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131820; --sk-muted: #515967; --sk-line: #d0d7e1; --sk-accent: #678fd3; --sk-on-accent: #ffffff; --sk-deep: #141a24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-varios-mar"] { color-scheme: light; }
+        html.theme-light [data-skin="img-fr-bosque"] { --sk-bg: #e8f3ee; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #13201b; --sk-muted: #51675e; --sk-line: #d0e1db; --sk-accent: #2fa276; --sk-on-accent: #ffffff; --sk-deep: #14241e; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-fr-bosque"] { color-scheme: light; }
+        html.theme-light [data-skin="img-fr-camino"] { --sk-bg: #f3f0e8; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #201d13; --sk-muted: #676251; --sk-line: #e1ded0; --sk-accent: #a68e30; --sk-on-accent: #ffffff; --sk-deep: #242114; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-fr-camino"] { color-scheme: light; }
+        html.theme-light [data-skin="img-fma-transmutacion"] { --sk-bg: #e8edf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131920; --sk-muted: #515b67; --sk-line: #d0d9e1; --sk-accent: #5b94cf; --sk-on-accent: #ffffff; --sk-deep: #141c24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-fma-transmutacion"] { color-scheme: light; }
+        html.theme-dark [data-skin="img-fate-rio"] { --sk-bg: #19170d; --sk-surface: rgba(38,35,23,.88); --sk-surface-2: rgba(32,29,19,.84); --sk-ink: #f2f2f5; --sk-muted: #c0bdaf; --sk-line: #3d3929; --sk-accent: #ccb24c; --sk-on-accent: #111111; --sk-deep: #060608; --sk-veil-rgb: 20,18,11; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-fate-rio"] { color-scheme: dark; }
+        html.theme-light [data-skin="img-fate-rey"] { --sk-bg: #f3f2e8; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #201f13; --sk-muted: #676551; --sk-line: #e1e0d0; --sk-accent: #9a922d; --sk-on-accent: #ffffff; --sk-deep: #242314; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-fate-rey"] { color-scheme: light; }
+        html.theme-dark [data-skin="img-varios-caramelo"] { --sk-bg: #19170d; --sk-surface: rgba(38,35,23,.88); --sk-surface-2: rgba(32,29,19,.84); --sk-ink: #f2f2f5; --sk-muted: #c0bdaf; --sk-line: #3d3929; --sk-accent: #e6c332; --sk-on-accent: #111111; --sk-deep: #060608; --sk-veil-rgb: 20,18,11; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-varios-caramelo"] { color-scheme: dark; }
+        html.theme-dark [data-skin="img-ve-cartas"] { --sk-bg: #0d1319; --sk-surface: rgba(23,31,38,.88); --sk-surface-2: rgba(19,26,32,.84); --sk-ink: #f2f2f5; --sk-muted: #afb8c0; --sk-line: #29333d; --sk-accent: #3f8fda; --sk-on-accent: #ffffff; --sk-deep: #060608; --sk-veil-rgb: 11,15,20; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-ve-cartas"] { color-scheme: dark; }
+        html.theme-dark [data-skin="img-ve-prado"] { --sk-bg: #0d1319; --sk-surface: rgba(23,31,38,.88); --sk-surface-2: rgba(19,26,32,.84); --sk-ink: #f2f2f5; --sk-muted: #afb8c0; --sk-line: #29333d; --sk-accent: #4b8fcd; --sk-on-accent: #ffffff; --sk-deep: #060608; --sk-veil-rgb: 11,15,20; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-ve-prado"] { color-scheme: dark; }
+        html.theme-light [data-skin="img-ve-atardecer"] { --sk-bg: #f3e8f2; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #20131f; --sk-muted: #675166; --sk-line: #e1d0e1; --sk-accent: #d661d2; --sk-on-accent: #ffffff; --sk-deep: #241424; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-ve-atardecer"] { color-scheme: light; }
+        html.theme-dark [data-skin="img-ve-petalos"] { --sk-bg: #190d10; --sk-surface: rgba(38,23,27,.88); --sk-surface-2: rgba(32,19,22,.84); --sk-ink: #f2f2f5; --sk-muted: #c0afb3; --sk-line: #3d292e; --sk-accent: #cc4c6d; --sk-on-accent: #ffffff; --sk-deep: #060608; --sk-veil-rgb: 20,11,13; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-ve-petalos"] { color-scheme: dark; }
+        html.theme-dark [data-skin="img-pk-latios"] { --sk-bg: #19110d; --sk-surface: rgba(38,28,23,.88); --sk-surface-2: rgba(32,23,19,.84); --sk-ink: #f2f2f5; --sk-muted: #c0b5af; --sk-line: #3d2f29; --sk-accent: #e26e37; --sk-on-accent: #ffffff; --sk-deep: #060608; --sk-veil-rgb: 20,14,11; --sk-veil: 0.6; }
+        html.theme-dark body[data-skin="img-pk-latios"] { color-scheme: dark; }
+        html.theme-light [data-skin="img-pk-greninja"] { --sk-bg: #e8eef3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131b20; --sk-muted: #515e67; --sk-line: #d0dbe1; --sk-accent: #2e97d9; --sk-on-accent: #ffffff; --sk-deep: #141e24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-pk-greninja"] { color-scheme: light; }
+        html.theme-light [data-skin="img-varios-nubes"] { --sk-bg: #e8ebf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131720; --sk-muted: #515767; --sk-line: #d0d5e1; --sk-accent: #577fe5; --sk-on-accent: #ffffff; --sk-deep: #141824; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-varios-nubes"] { color-scheme: light; }
+        html.theme-light [data-skin="img-zelda-majora"] { --sk-bg: #e8eaf3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131620; --sk-muted: #515567; --sk-line: #d0d4e1; --sk-accent: #476bf5; --sk-on-accent: #ffffff; --sk-deep: #141724; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-zelda-majora"] { color-scheme: light; }
+        html.theme-light [data-skin="img-zelda-calamidad"] { --sk-bg: #e8eff3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131b20; --sk-muted: #515f67; --sk-line: #d0dbe1; --sk-accent: #4197c8; --sk-on-accent: #ffffff; --sk-deep: #141e24; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-zelda-calamidad"] { color-scheme: light; }
+        html.theme-light [data-skin="img-zelda-rumbo"] { --sk-bg: #f3ebe8; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #201713; --sk-muted: #675751; --sk-line: #e1d5d0; --sk-accent: #de7048; --sk-on-accent: #ffffff; --sk-deep: #241814; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-zelda-rumbo"] { color-scheme: light; }
+        html.theme-light [data-skin="img-elden-arbol"] { --sk-bg: #e8e8f3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131320; --sk-muted: #515167; --sk-line: #d0d0e1; --sk-accent: #6969d3; --sk-on-accent: #ffffff; --sk-deep: #141424; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-elden-arbol"] { color-scheme: light; }
+        html.theme-light [data-skin="img-varios-dragon"] { --sk-bg: #e8f1f3; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #131e20; --sk-muted: #516367; --sk-line: #d0dfe1; --sk-accent: #309db0; --sk-on-accent: #ffffff; --sk-deep: #142224; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-varios-dragon"] { color-scheme: light; }
+        html.theme-light [data-skin="img-gato-juzgon"] { --sk-bg: #f3eee8; --sk-surface: rgba(255,255,255,.92); --sk-surface-2: rgba(250,250,252,.86); --sk-ink: #201b13; --sk-muted: #675e51; --sk-line: #e1dad0; --sk-accent: #bc8537; --sk-on-accent: #ffffff; --sk-deep: #241e14; --sk-veil-rgb: 250,250,252; --sk-veil: 0.62; }
+        html.theme-light body[data-skin="img-gato-juzgon"] { color-scheme: light; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-white">
@@ -2597,6 +2700,7 @@
             if (skin.id && skin.id !== 'default') document.body.dataset.skin = skin.id;
             else delete document.body.dataset.skin;
             document.body.classList.toggle('skin-img', skin.kind === 'img');
+            applyThemePref();
         }
 
         async function equipPageSkin(skinId) {
@@ -6212,18 +6316,55 @@
         // =====================================================================
         // MODO OSCURO (se guarda en este navegador)
         // =====================================================================
-        function updateThemeIcon() {
-            const dark = document.documentElement.classList.contains('dark');
-            const icon = document.getElementById('theme-toggle-icon');
-            if (icon) icon.textContent = dark ? '☀️' : '🌙';
-            const btn = document.getElementById('theme-toggle-btn');
-            if (btn) btn.title = dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+        // ---- Modo de color: Original (como se diseñó) ↔ su versión contraria (oscura si el fondo es claro, clara si es oscuro) ----
+        const DARK_SKINS = new Set(["black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-chaldea", "fate-ubw", "fma-crimson", "frieren-mana", "gta-vice", "guilty-gear", "img-bc-antimagia", "img-bc-gran-marcha", "img-bc-reino-trebol", "img-bc-union-demoniaca", "img-elden-arbol", "img-fate-colina", "img-fate-rey", "img-fma-transmutacion", "img-fma-vinetas", "img-fr-bosque", "img-fr-camino", "img-gato-juzgon", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-atardecer", "img-ky-batalla-llamas", "img-p3-aigis", "img-p3-hora-oscura", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-pk-greninja", "img-sl-despertar", "img-sl-monarca", "img-varios-dragon", "img-varios-mar", "img-varios-nubes", "img-ve-atardecer", "img-zelda-calamidad", "img-zelda-majora", "img-zelda-rumbo", "jjk-shrine", "jjk-void", "kimetsu-infinity", "kimetsu-sun", "obsidian-free", "persona-3", "persona-5", "pokemon-umbreon", "solo-shadow", "solo-system", "star-rail"]);
+        const FIXED_SKINS = new Set(["black-clover-5leaf", "edgerunners", "elden-erdtree", "fate-ubw", "fma-crimson", "guilty-gear", "img-bc-reino-trebol", "img-fate-colina", "img-fma-vinetas", "img-gg-duelo", "img-gta-vice", "img-jjk-expansion", "img-jjk-gojo", "img-ky-batalla-llamas", "img-p3-aigis", "img-p4-equipo", "img-p5-corazones", "img-p5-start", "img-sl-despertar", "jjk-shrine", "kimetsu-sun", "obsidian-free", "persona-5", "pokemon-umbreon"]); // oscuros de rojo/amarillo: siempre como están
+        function getThemePref() {
+            const me = getCurrentUser();
+            if (me && ['original', 'dark', 'light'].includes(me.themePref)) return me.themePref;
+            try { return localStorage.getItem('mudae_theme_pref') || (localStorage.getItem('mudae_theme') === 'dark' ? 'dark' : 'original'); } catch (e) { return 'original'; }
         }
-
-        function toggleDarkMode() {
-            const dark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('mudae_theme', dark ? 'dark' : 'light'); } catch (e) {}
+        function currentSkinId() { return document.body.dataset.skin || 'default'; }
+        function skinIsDark(id) { return DARK_SKINS.has(id); }
+        function applyThemePref() {
+            const pref = getThemePref();
+            const id = currentSkinId();
+            const root = document.documentElement;
+            root.classList.toggle('theme-dark', pref === 'dark');
+            root.classList.toggle('theme-light', pref === 'light');
+            // El Papel Clásico usa el modo oscuro de siempre
+            root.classList.toggle('dark', pref === 'dark' && id === 'default');
+            try { localStorage.setItem('mudae_theme_pref', pref); } catch (e) {}
             updateThemeIcon();
+        }
+        function effectiveIsAlt() {
+            const pref = getThemePref(), id = currentSkinId();
+            if (pref === 'original' || FIXED_SKINS.has(id)) return false;
+            return id === 'default' ? pref === 'dark' : (skinIsDark(id) ? pref === 'light' : pref === 'dark');
+        }
+        function updateThemeIcon() {
+            const id = currentSkinId();
+            const icon = document.getElementById('theme-toggle-icon');
+            const btn = document.getElementById('theme-toggle-btn');
+            const alt = effectiveIsAlt();
+            const darkBase = skinIsDark(id);
+            let sym, title;
+            if (FIXED_SKINS.has(id)) { sym = '◐'; title = 'Este fondo se queda siempre como está'; }
+            else if (alt) { sym = '◐'; title = 'Volver al diseño original del fondo'; }
+            else if (darkBase) { sym = '☀️'; title = 'Ver una versión más clara de este fondo'; }
+            else { sym = '🌙'; title = 'Ver la versión oscura de este fondo'; }
+            if (icon) icon.textContent = sym;
+            if (btn) { btn.title = title; btn.setAttribute('aria-label', title); }
+        }
+        async function toggleDarkMode() {
+            const id = currentSkinId();
+            if (FIXED_SKINS.has(id)) { showToast('Este fondo se queda siempre como está (su color es su identidad).', 'gold'); return; }
+            const next = effectiveIsAlt() ? 'original' : (skinIsDark(id) ? 'light' : 'dark');
+            const me = getCurrentUser();
+            if (me) me.themePref = next;
+            try { localStorage.setItem('mudae_theme_pref', next); localStorage.removeItem('mudae_theme'); } catch (e) {}
+            applyThemePref();
+            if (me) { try { await updateDoc(getUserDocRef(me.id), { themePref: next }); } catch (e) { console.error(e); } }
         }
 
         function focusInterest(interestId, openIt = false) {
