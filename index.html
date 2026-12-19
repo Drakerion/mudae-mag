@@ -643,7 +643,9 @@
         .mote-edit:hover, .mote-edit:focus-visible { opacity: 1; }
         /* ================= CUADRITO !daily / !dk / !vote ================= */
         #extras-box .hidden, #ouro-box .hidden, #ouro-box.hidden, #extras-box.hidden { display: none !important; }
-        .cd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 100px; font: 700 11px/1.35 "Space Mono", monospace; }
+        #mudae-timer-bar > * { flex-shrink: 0; }
+        .cd-val { white-space: nowrap; }
+        .cd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 88px; font: 700 10.5px/1.35 "Space Mono", monospace; }
         .cd-name { opacity: .6; font-weight: 700; }
         .cd-val { color: inherit; }
         .cd-row.ready .cd-val { color: #059669; }
@@ -796,41 +798,41 @@
                 </div>
 
                 <!-- Indicador Editorial Grande y Estilizado de Claim & Rolls (en línea con MUDAEMAG) -->
-                <div id="mudae-timer-bar" class="basis-full flex flex-wrap items-center justify-center xl:justify-start gap-2">
-                    <div id="claim-status-pill" class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-50 to-emerald-100/90 border-2 border-emerald-400 text-emerald-950 shadow-sm transition-all">
+                <div id="mudae-timer-bar" class="basis-full flex flex-wrap lg:flex-nowrap items-stretch justify-center xl:justify-start gap-1.5">
+                    <div id="claim-status-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-emerald-100/90 border-2 border-emerald-400 text-emerald-950 shadow-sm transition-all">
                         <span id="claim-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shrink-0"></span>
                         <div class="flex flex-col leading-tight text-left">
-                            <span id="claim-status-text" class="text-xs sm:text-sm font-extrabold tracking-tight">Tienes claim disponible</span>
-                            <span id="claim-countdown-badge" class="font-mono text-[11px] font-bold opacity-80">Reinicio en --:--</span>
+                            <span id="claim-status-text" class="text-xs font-extrabold tracking-tight whitespace-nowrap">Tienes claim disponible</span>
+                            <span id="claim-countdown-badge" class="font-mono text-[10px] font-bold opacity-80 whitespace-nowrap">Reinicio en --:--</span>
                         </div>
                     </div>
 
-                    <div id="rolls-box" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white border border-neutral-300 shadow-sm transition-all">
-                        <div class="w-7 h-7 rounded-xl bg-amber-50 border border-gold/40 flex items-center justify-center shrink-0">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold"></i>
+                    <div id="rolls-box" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-white border border-neutral-300 shadow-sm transition-all">
+                        <div class="w-6 h-6 rounded-lg bg-amber-50 border border-gold/40 flex items-center justify-center shrink-0">
+                            <i data-lucide="refresh-cw" class="w-3 h-3 text-gold"></i>
                         </div>
                         <div class="flex flex-col leading-tight text-left">
                             <span id="rolls-label" class="text-[9px] font-mono uppercase tracking-wider text-neutral-500">Reinicio Rolls</span>
-                            <strong id="rolls-countdown-text" class="font-mono text-xs sm:text-sm font-bold text-ink">--:--</strong>
+                            <strong id="rolls-countdown-text" class="font-mono text-xs font-bold text-ink whitespace-nowrap">--:--</strong>
                         </div>
 
                     </div>
 
                     <!-- !daily, !dk y !vote de quien ha iniciado sesión (lo actualiza el bot con !tu y al usarlos) -->
-                    <div id="extras-box" class="hidden inline-flex flex-col gap-0.5 px-3 py-1.5 rounded-2xl bg-white border border-neutral-300 shadow-sm text-ink" title="Se actualiza solo con !tu y cuando usas cada comando">
+                    <div id="extras-box" class="hidden inline-flex flex-col justify-center gap-0 px-2.5 py-1 rounded-2xl bg-white border border-neutral-300 shadow-sm text-ink" title="Se actualiza solo con !tu y cuando usas cada comando">
                         <div class="cd-row" data-cd="dailyReadyAt"><span class="cd-name">!daily</span><span class="cd-val">—</span></div>
                         <div class="cd-row" data-cd="dkReadyAt"><span class="cd-name">!dk</span><span class="cd-val">—</span></div>
                         <div class="cd-row" data-cd="voteReadyAt"><span class="cd-name">!vote</span><span class="cd-val">—</span></div>
                     </div>
 
                     <!-- Ouroboros: $oh del día y ouroesferas (Diamond I) -->
-                    <div id="ouro-box" class="hidden inline-flex flex-col gap-0.5 px-2.5 py-1.5 rounded-2xl bg-white border border-neutral-300 shadow-sm text-ink" title="Se actualiza solo con !tu y al jugar !oh / !oc">
+                    <div id="ouro-box" class="hidden inline-flex flex-col justify-center gap-0 px-2.5 py-1 rounded-2xl bg-white border border-neutral-300 shadow-sm text-ink" title="Se actualiza solo con !tu y al jugar !oh / !oc">
                         <div class="cd-row" id="ouro-oh-row"><span class="cd-name">!oh</span><span class="cd-val">—</span></div>
                         <div class="cd-row" id="ouro-sp-row"><span class="cd-name">esf.</span><span class="cd-val">—</span></div>
                         <div class="cd-row hidden" id="ouro-extra-row"><span class="cd-name">extra</span><span class="cd-val">—</span></div>
-                        <div id="ouro-locked" class="hidden flex items-center gap-2 max-w-[11rem]">
+                        <div id="ouro-locked" class="hidden flex items-center gap-1.5 max-w-[8.5rem]">
                             <span id="ouro-locked-medal" class="shrink-0"></span>
-                            <span class="text-[10px] leading-tight font-bold opacity-70">Harvesteo de esferas no desbloqueado<br><span class="font-normal">Necesitas Diamond I</span></span>
+                            <span class="text-[9.5px] leading-tight font-bold opacity-70">Harvesteo de esferas no desbloqueado</span>
                         </div>
                     </div>
                 </div>
@@ -2205,7 +2207,7 @@
                     document.getElementById('ouro-locked').classList.toggle('hidden', !locked);
                     if (locked) {
                         const medal = document.getElementById('ouro-locked-medal');
-                        if (!medal.dataset.done) { medal.innerHTML = badgeMedalSvg(MUDAE_SHOP_BADGES.find(b => b.id === 'diamond'), 0, true, 26); medal.dataset.done = '1'; }
+                        if (!medal.dataset.done) { medal.innerHTML = badgeMedalSvg(MUDAE_SHOP_BADGES.find(b => b.id === 'diamond'), 0, true, 22); medal.dataset.done = '1'; }
                         document.getElementById('ouro-extra-row').classList.add('hidden');
                     } else {
                         const ohRow = document.getElementById('ouro-oh-row'), ohVal = ohRow.querySelector('.cd-val');
